@@ -1065,16 +1065,16 @@
             return data;
         }
 
-        function setBannerState() {
-            const banner = document.getElementById("dbStatusBanner");
-            if (!navigator.onLine || !backendConnected) {
-                banner.className = "status-banner status-offline";
-                banner.textContent = "⚠️ تعذر الاتصال بالخادم (localhost:4000) — تأكدي من تشغيل npm run dev وتعمل النسخة المحلية مؤقتاً.";
-            } else {
-                banner.className = "status-banner status-online";
-                banner.textContent = `☁️ متصل بـ TypeScript Backend + Cloud Firestore | الدور: ${currentActor.role}`;
-            }
-        }
+       function setBannerState() {
+  const banner = document.getElementById("dbStatusBanner");
+  if (!navigator.onLine) {
+    banner.className = "status-banner status-offline";
+    banner.textContent = "⚠️ وضع عدم الاتصال — تعمل النسخة المحلية مؤقتاً";
+  } else {
+    banner.className = "status-banner status-online";
+    banner.textContent = `✅ متصل بالنظام | الدور: ${currentActor.role}`;
+  }
+}
 
         function persistSectionsLocal() {
             try { localStorage.setItem(SECTIONS_STORAGE_KEY, JSON.stringify(sections)); } catch {}
