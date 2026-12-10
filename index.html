@@ -1,0 +1,1947 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الميزان الذكي | نظام إدارة المكاتب القانونية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-app: #eef2f6;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f8fafc;
+            --bg-dark: #0d1629;
+            --bg-darker: #090f1c;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --gold-1: #fde047;
+            --gold-2: #f59e0b;
+            --gold-dark: #92400e;
+            --danger: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(245, 158, 11, 0.14), transparent 42%),
+                linear-gradient(160deg, #060b14 0%, #0d172a 55%, #070c16 100%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 430px;
+            border-radius: 24px;
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            background-color: rgba(13, 21, 38, 0.94);
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+        }
+
+        .brand-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            background-color: rgba(251, 191, 36, 0.15);
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #fcd34d;
+            margin-bottom: 18px;
+        }
+
+        .login-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 24px;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-align: right;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .login-input {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #26344d;
+            background-color: rgba(6, 11, 20, 0.9);
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .login-input:focus {
+            border-color: #fbbf24;
+        }
+
+        .btn-gold {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+            padding: 13px 16px;
+            font-size: 16px;
+            font-weight: 900;
+            color: #090d16;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.04);
+        }
+
+        .error-box {
+            margin-top: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            background-color: rgba(239, 68, 68, 0.16);
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 13px;
+            color: #fca5a5;
+        }
+      .status-banner {
+            text-align: center;
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .status-online {
+            background-color: #dcfce7;
+            color: #166534;
+            border-bottom: 1px solid #bbf7d0;
+        }
+
+        .status-offline {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .app-shell {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, var(--bg-darker), var(--bg-dark));
+            padding: 18px 16px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+
+        .sidebar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+            color: #090d16;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .sidebar-title {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: right;
+            font-family: inherit;
+            transition: background-color 0.2s;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.06);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+            color: #090d16;
+        }
+
+        .nav-count {
+            background-color: rgba(0, 0, 0, 0.22);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .sidebar-actions {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-add-sec {
+            border: 1px dashed rgba(251, 191, 36, 0.5);
+            background-color: rgba(251, 191, 36, 0.1);
+            color: #fcd34d;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .backup-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-backup {
+            flex: 1;
+            border: none;
+            border-radius: 10px;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-backup:hover {
+            background-color: #334155;
+        }
+
+        .btn-logout {
+            margin-top: 16px;
+            width: 100%;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+         background-color: rgba(239, 68, 68, 0.12);
+            color: #fca5a5;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .main-area {
+            flex: 1;
+            padding: 22px 24px;
+            overflow-x: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .stat-label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        .stat-sub {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--gold-dark);
+        }
+
+        .stat-card-gold {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-color: #fcd34d;
+        }
+
+        .card-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            margin-bottom: 22px;
+        }
+
+        .section-heading {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 12px;
+        }
+
+        .consult-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .consult-textarea {
+            flex: 1;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            outline: none;
+        }
+
+        .consult-textarea:focus {
+            border-color: var(--gold-dark);
+        }
+
+        .btn-analyze {
+            border: none;
+            border-radius: 12px;
+            background-color: var(--gold-dark);
+            color: #ffffff;
+            padding: 11px 20px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn-analyze:hover {
+            background-color: #78350f;
+        }
+
+        .consult-list {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .consult-item {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 13.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-convert {
+            border: none;
+            border-radius: 10px;
+            background-color: var(--bg-dark);
+            color: #fde047;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .section-banner {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 16px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 12px rgba(13, 22, 41, 0.14);
+        }
+            .banner-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .banner-title {
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        .banner-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-banner {
+            border: none;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-rename {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: #f1f5f9;
+        }
+
+        .btn-clear-sec {
+            background-color: rgba(239, 68, 68, 0.22);
+            color: #fca5a5;
+        }
+
+        .btn-del-sec {
+            background-color: rgba(220, 38, 38, 0.35);
+            color: #fecaca;
+        }
+
+        .counter-badge {
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+            color: #090d16;
+            padding: 4px 14px;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            border: 1px solid #cbd5e1;
+            background-color: var(--bg-subtle);
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 13.5px;
+            min-width: 220px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-2);
+        }
+
+        .form-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .form-input {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--bg-dark);
+        }
+
+        .form-btns {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn-save {
+            flex: 1;
+            border: none;
+            border-radius: 10px;
+            background-color: var(--bg-dark);
+            color: #fde047;
+            padding: 9px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-reset {
+            border: none;
+            border-radius: 10px;
+            background-color: #e2e8f0;
+            color: #334155;
+            padding: 9px 14px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+
+        .data-table th {
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .data-table td {
+            border-bottom: 1px solid #f1f5f9;
+            padding: 12px;
+            font-size: 13.5px;
+        }
+
+        .data-table tr:hover td {
+            background-color: #f8fafc;
+        }
+      .empty-cell {
+            text-align: center;
+            padding: 32px 12px !important;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .status-tag {
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .relation-tag {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-act {
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-qr { background-color: #e0f2fe; color: #0369a1; }
+        .btn-edit { background-color: #fef3c7; color: #b45309; }
+        .btn-del { background-color: #fee2e2; color: #b91c1c; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-title {
+            font-size: 17px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .modal-btns {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-confirm-del {
+            border: none;
+            border-radius: 10px;
+            background-color: var(--danger);
+            color: #ffffff;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-cancel {
+            border: none;
+            border-radius: 10px;
+            background-color: #e2e8f0;
+            color: #1e293b;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .qr-canvas {
+            display: block;
+            margin: 0 auto 16px;
+            width: 190px;
+            height: 190px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .app-shell {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+            }
+            .consult-row {
+                flex-direction: column;
+            }
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #qrModal, #qrModal * {
+                visibility: visible;
+            }
+            #qrModal {
+                position: static;
+                background: transparent;
+            }
+            #closeQrBtn, #printQrBtn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loginView" class="login-screen">
+         <div class="login-card">
+            <div class="brand-pill">⚖️ الميزان الذكي</div>
+            <h1 class="login-title">تسجيل الدخول</h1>
+            <form id="loginForm" class="login-form">
+                <div>
+                    <label class="field-label" for="usernameInput">اسم المستخدم</label>
+                    <input id="usernameInput" type="text" dir="ltr" value="admin" class="login-input" style="text-align: left;">
+                </div>
+                <div>
+                    <label class="field-label" for="roleSelect">الدور الوظيفي</label>
+                    <select id="roleSelect" class="login-input">
+                        <option value="مدير" selected>مدير</option>
+                        <option value="محامي">محامي</option>
+                        <option value="سكرتير">سكرتير</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-label" for="passwordInput">كلمة المرور</label>
+                    <input id="passwordInput" type="password" dir="ltr" value="Admin@12345" class="login-input" style="text-align: left;">
+                </div>
+                <button type="submit" class="btn-gold">دخول</button>
+                <div id="loginError" class="error-box hidden">خطأ في البيانات</div>
+            </form>
+        </div>
+    </div>
+
+    <div id="appView" class="hidden">
+        <div id="dbStatusBanner" class="status-banner status-online">☁️ متصل بقاعدة بيانات Cloud Firestore عبر الباك إند (localhost:4000)</div>
+
+        <div class="app-shell">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-brand">
+                        <div class="sidebar-logo">⚖️</div>
+                        <div class="sidebar-title">الميزان الذكي</div>
+                    </div>
+
+                    <nav id="sidebarNav" class="nav-list"></nav>
+
+                    <div class="sidebar-actions">
+                        <button id="addSectionBtn" type="button" class="btn-add-sec">+ إضافة قسم جديد</button>
+                        <div class="backup-row">
+                            <button id="exportBtn" type="button" class="btn-backup">تصدير JSON</button>
+                            <button id="importBtn" type="button" class="btn-backup">استيراد JSON</button>
+                            <input id="importFileInput" type="file" accept="application/json" class="hidden">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="logoutBtn" type="button" class="btn-logout">تسجيل خروج</button>
+            </aside>
+
+            <main class="main-area">
+                <section id="statsDashboard" class="stats-grid"></section>
+
+                <section class="card-box">
+                    <h2 class="section-heading">المساعد القانوني الذكي</h2>
+                    <div class="consult-row">
+                        <textarea id="consultTextarea" rows="2" placeholder="اكتب تفاصيل المشكلة..." class="consult-textarea"></textarea>
+                        <button id="analyzeConsultBtn" type="button" class="btn-analyze">تحليل وحفظ الاستشارة</button>
+                    </div>
+                    <div id="consultationsList" class="consult-list"></div>
+                </section>
+
+                <div class="section-banner">
+                    <div>
+                        <div class="banner-sub">القسم الحالي</div>
+                        <div id="currentSectionTitle" class="banner-title"></div>
+                    </div>
+                    <div class="banner-controls">
+                        <button id="renameSectionBtn" type="button" class="btn-banner btn-rename">إعادة تسمية</button>
+                        <button id="clearRecordsBtn" type="button" class="btn-banner btn-clear-sec hidden">تفريغ السجلات</button>
+                        <button id="deleteSectionBtn" type="button" class="btn-banner btn-del-sec hidden">حذف القسم</button>
+                        <div id="recordsCountBadge" class="counter-badge">0</div>
+                    </div>
+                </div>
+             <section class="card-box">
+                    <div class="table-toolbar">
+                        <h2 id="tableSectionHeading" class="section-heading" style="margin-bottom: 0;"></h2>
+                        <input id="searchInput" type="text" placeholder="بحث..." class="search-input">
+                    </div>
+
+                    <div id="dynamicFormPanel" class="form-panel"></div>
+
+                    <div style="overflow-x: auto;">
+                        <table class="data-table">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 class="modal-title" style="color: var(--danger);">تأكيد الحذف</h3>
+            <p class="modal-text">هل أنت متأكد من تنفيذ هذا الإجراء؟ لا يمكن التراجع عنه.</p>
+            <div class="modal-btns">
+                <button id="confirmDeleteBtn" type="button" class="btn-confirm-del">تأكيد الحذف</button>
+                <button id="cancelDeleteBtn" type="button" class="btn-cancel">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 id="qrModalTitle" class="modal-title"></h3>
+            <p id="qrModalSummary" class="modal-text"></p>
+            <canvas id="qrModalCanvas" width="190" height="190" class="qr-canvas"></canvas>
+            <div class="modal-btns">
+                <button id="printQrBtn" type="button" class="btn-save" style="padding: 9px 18px;">طباعة الفاتورة</button>
+                <button id="closeQrBtn" type="button" class="btn-cancel" style="padding: 9px 18px;">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+       const API_BASE = "https://almizan-backend.onrender.com/api";
+        const VALID_USER = "admin";
+        const VALID_PASS = "Admin@12345";
+        const SECTIONS_STORAGE_KEY = "legal_nextjs_sections_v1";
+        const CONSULTS_STORAGE_KEY = "smart_legal_consultations";
+
+        const DEFAULT_SECTIONS = [
+            {
+                id: "cases",
+                routeName: "cases",
+                title: "القضايا والمدعى عليهم",
+                storageKey: "legal_nx_cases",
+                addButtonText: "حفظ القضية",
+                emptyText: "لا توجد قضايا مسجلة حالياً. ابدأ بإضافة قضية جديدة.",
+                fields: [
+                    { key: "number", label: "رقم القضية", type: "text", required: true },
+                    { key: "title", label: "موضوع / عنوان القضية", type: "text", required: true },
+                    { key: "relatedCaseId", label: "قضية مرتبطة (اختياري)", type: "select" },
+                    { key: "client", label: "اسم الموكل (المدعي)", type: "text", required: true },
+                    { key: "lawyer", label: "المحامي المسؤول (تلقائي)", type: "text" },
+                    { key: "defendant", label: "اسم المدعى عليه", type: "text" },
+                    { key: "status", label: "الحالة", type: "select", options: ["جارية", "مؤجلة", "مغلقة"] }
+                ],
+                columns: [
+                    { key: "number", label: "رقم القضية", bold: true },
+                    { key: "title", label: "عنوان القضية" },
+                    { key: "__linkedCase", label: "القضية المرتبطة", relation: true },
+                    { key: "client", label: "الموكل" },
+                    { key: "lawyer", label: "المحامي المسؤول" },
+                    { key: "status", label: "الحالة", badge: true }
+                ]
+            },
+            {
+                id: "appointments",
+                routeName: "appointments",
+                  title: "المواعيد والجلسات",
+                storageKey: "legal_nx_appointments",
+                addButtonText: "حفظ الموعد",
+                emptyText: "لا توجد مواعيد مسجلة.",
+                fields: [
+                    { key: "client", label: "اسم الموكل", type: "text", required: true },
+                    { key: "caseTitle", label: "القضية المرتبطة", type: "select" },
+                    { key: "title", label: "موضوع الجلسة / الموعد", type: "text", required: true },
+                    { key: "date", label: "التاريخ", type: "date", required: true },
+                    { key: "time", label: "الوقت", type: "time" }
+                ],
+                columns: [
+                    { key: "__index", label: "#" },
+                    { key: "client", label: "اسم الموكل", bold: true },
+                    { key: "caseTitle", label: "القضية المرتبطة", relation: true },
+                    { key: "title", label: "الموضوع" },
+                    { key: "date", label: "التاريخ" },
+                    { key: "time", label: "الوقت" }
+                ]
+            },
+            {
+                id: "clients",
+                routeName: "clients",
+                title: "الموكلون",
+                storageKey: "legal_nx_clients",
+                addButtonText: "حفظ الموكل",
+                emptyText: "لا يوجد موكلون مسجلون.",
+                fields: [
+                    { key: "name", label: "اسم الموكل", type: "text", required: true },
+                    { key: "lawyer", label: "المحامي المسؤول", type: "text" },
+                    { key: "phone", label: "رقم الهاتف", type: "text", required: true },
+                    { key: "email", label: "البريد الإلكتروني", type: "email" }
+                ],
+                columns: [
+                    { key: "__index", label: "#" },
+                    { key: "name", label: "الاسم", bold: true },
+                    { key: "lawyer", label: "المحامي المسؤول" },
+                    { key: "phone", label: "الهاتف" },
+                    { key: "email", label: "البريد الإلكتروني" }
+                ]
+            },
+            {
+                id: "lawyers",
+                title: "المحامون",
+                storageKey: "legal_nx_lawyers",
+                addButtonText: "حفظ المحامي",
+                emptyText: "لا يوجد محامون مسجلون.",
+                fields: [
+                    { key: "name", label: "اسم المحامي", type: "text", required: true },
+                    { key: "specialty", label: "التخصص القانوني", type: "text", required: true },
+                    { key: "phone", label: "رقم الهاتف", type: "text" }
+                ],
+                columns: [
+                    { key: "__index", label: "#" },
+                    { key: "name", label: "اسم المحامي", bold: true },
+                    { key: "specialty", label: "التخصص" },
+                    { key: "phone", label: "رقم الهاتف" }
+                ]
+            },
+            {
+                id: "notifications",
+                title: "التنبيهات",
+                storageKey: "legal_nx_notifications",
+                addButtonText: "إضافة تنبيه",
+                emptyText: "لا توجد تنبيهات مسجلة.",
+                fields: [
+                    { key: "recipient", label: "المستلم (موكل / محامٍ)", type: "text", required: true },
+                    { key: "message", label: "نص التنبيه", type: "text", required: true },
+                    { key: "date", label: "التاريخ", type: "date" }
+                ],
+                columns: [
+                    { key: "__index", label: "#" },
+                    { key: "recipient", label: "المستلم", bold: true },
+                    { key: "message", label: "نص التنبيه" },
+                    { key: "date", label: "التاريخ" }
+                ]
+            },
+            {
+                id: "invoices",
+                 routeName: "invoices",
+                title: "الفواتير و QR",
+                storageKey: "legal_nx_invoices",
+                addButtonText: "حفظ الفاتورة",
+                emptyText: "لا توجد فواتير مسجلة.",
+                isInvoice: true,
+                fields: [
+                    { key: "number", label: "رقم الفاتورة", type: "text", required: true },
+                    { key: "client", label: "اسم الموكل", type: "text", required: true },
+                    { key: "caseTitle", label: "القضية المرتبطة (اختياري)", type: "select" },
+                    { key: "amount", label: "المبلغ", type: "number", required: true },
+                    { key: "status", label: "الحالة", type: "select", options: ["مدفوعة", "غير مدفوعة"] }
+                ],
+                columns: [
+                    { key: "number", label: "رقم الفاتورة", bold: true },
+                    { key: "client", label: "الموكل" },
+                    { key: "caseTitle", label: "القضية", relation: true },
+                    { key: "amount", label: "المبلغ" },
+                    { key: "status", label: "الحالة", badge: true }
+                ]
+            }
+        ];
+
+        function cloneSections(list) {
+            return JSON.parse(JSON.stringify(list));
+        }
+
+        function createInitialFormState(sec) {
+            const state = {};
+            if (!sec) return state;
+            sec.fields.forEach((f) => {
+                state[f.key] = (f.type === "select" && Array.isArray(f.options) && f.options.length > 0) ? f.options[0] : "";
+            });
+            return state;
+        }
+
+        function safeReadJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        let sections = cloneSections(DEFAULT_SECTIONS);
+        let activeTab = "cases";
+        let recordsBySection = {};
+        let formValues = {};
+        let editingId = null;
+        let searchQuery = "";
+        let consultations = [];
+        let deleteConfirm = { type: null, id: null };
+        let backendConnected = false;
+        let currentActor = { role: "مدير", userName: "admin" };
+
+        function getActorHeaders() {
+            return {
+                "Content-Type": "application/json",
+                "x-user-role": encodeURIComponent(currentActor.role),
+                "x-user-name": encodeURIComponent(currentActor.userName)
+            };
+        }
+
+        async function apiRequest(endpoint, options = {}) {
+            const res = await fetch(`${API_BASE}${endpoint}`, {
+                ...options,
+                headers: {
+                    ...getActorHeaders(),
+                    ...(options.headers || {})
+                }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+                throw new Error(data.error || `خطأ في الخادم (${res.status})`);
+            }
+            return data;
+        }
+
+        function setBannerState() {
+            const banner = document.getElementById("dbStatusBanner");
+            if (!navigator.onLine || !backendConnected) {
+                banner.className = "status-banner status-offline";
+                banner.textContent = "⚠️ تعذر الاتصال بالخادم (localhost:4000) — تأكدي من تشغيل npm run dev وتعمل النسخة المحلية مؤقتاً.";
+            } else {
+                banner.className = "status-banner status-online";
+                banner.textContent = `☁️ متصل بـ TypeScript Backend + Cloud Firestore | الدور: ${currentActor.role}`;
+            }
+        }
+
+        function persistSectionsLocal() {
+            try { localStorage.setItem(SECTIONS_STORAGE_KEY, JSON.stringify(sections)); } catch {}
+        }
+
+        function persistRecordsLocal(storageKey) {
+            try { localStorage.setItem(storageKey, JSON.stringify(recordsBySection[storageKey] || [])); } catch {}
+        }
+         function persistConsultationsLocal() {
+            try { localStorage.setItem(CONSULTS_STORAGE_KEY, JSON.stringify(consultations)); } catch {}
+        }
+
+        function getApiRouteForSection(sec) {
+            const mapped = {
+                cases: "cases",
+                appointments: "appointments",
+                clients: "clients",
+                invoices: "invoices"
+            };
+            return sec.routeName || mapped[sec.id] || null;
+        }
+
+        async function initState() {
+            const loadedSecs = safeReadJSON(SECTIONS_STORAGE_KEY, cloneSections(DEFAULT_SECTIONS));
+            sections = Array.isArray(loadedSecs) && loadedSecs.length > 0 ? loadedSecs : cloneSections(DEFAULT_SECTIONS);
+
+            try {
+                await apiRequest("/health");
+                backendConnected = true;
+            } catch {
+                backendConnected = false;
+            }
+
+            if (!sections.some((s) => s.id === activeTab)) {
+                activeTab = sections[0].id;
+            }
+
+            recordsBySection = {};
+            for (const sec of sections) {
+                const localList = safeReadJSON(sec.storageKey, []);
+                recordsBySection[sec.storageKey] = Array.isArray(localList) ? localList : [];
+
+                const routeName = getApiRouteForSection(sec);
+                if (routeName && backendConnected) {
+                    try {
+                        const cloudList = await apiRequest(`/${routeName}`);
+                        if (Array.isArray(cloudList)) {
+                            recordsBySection[sec.storageKey] = cloudList;
+                            persistRecordsLocal(sec.storageKey);
+                        }
+                    } catch (err) {
+                        console.error(`Backend read error (${routeName}):`, err);
+                    }
+                }
+            }
+
+            const savedConsults = safeReadJSON(CONSULTS_STORAGE_KEY, []);
+            consultations = Array.isArray(savedConsults) ? savedConsults : [];
+            if (backendConnected) {
+                try {
+                    const cloudConsults = await apiRequest("/consultations");
+                    if (Array.isArray(cloudConsults)) {
+                        consultations = cloudConsults.sort((a, b) => Number(b.id ?? 0) - Number(a.id ?? 0));
+                        persistConsultationsLocal();
+                    }
+                } catch (err) {
+                    console.error("Backend consults read error:", err);
+                }
+            }
+
+            formValues = createInitialFormState(getCurrentSection());
+            setBannerState();
+        }
+
+        function getCurrentSection() {
+            return sections.find((s) => s.id === activeTab) || sections[0];
+        }
+
+        function getCasesList() {
+            return recordsBySection["legal_nx_cases"] || [];
+        }
+
+        function getLinkedLawyerForClient(clientName) {
+            const clientsList = recordsBySection["legal_nx_clients"] || [];
+            const found = clientsList.find((c) => String(c.name || "").trim() === String(clientName || "").trim());
+            return found ? String(found.lawyer || "") : "";
+        }
+
+        function getCaseLabelById(caseId) {
+            if (!caseId) return "-";
+            const found = getCasesList().find((c) => String(c.id) === String(caseId));
+            if (!found) return String(caseId);
+            return `${found.number ? found.number + " - " : ""}${found.title || "قضية"}`;
+        }
+
+        function renderStatsDashboard() {
+            const dash = document.getElementById("statsDashboard");
+            const casesList = getCasesList();
+            const clientsList = recordsBySection["legal_nx_clients"] || [];
+            const appointmentsList = recordsBySection["legal_nx_appointments"] || [];
+            const invoicesList = recordsBySection["legal_nx_invoices"] || [];
+             const activeCases = casesList.filter((c) => c.status === "جارية").length;
+            const linkedCases = casesList.filter((c) => Boolean(c.relatedCaseId)).length;
+            const totalInvoicesAmount = invoicesList.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
+
+            const cards = [
+                {
+                    label: "إجمالي القضايا",
+                    value: String(casesList.length),
+                    sub: `قضايا مرتبطة ببعضها: ${linkedCases}`,
+                    gold: true
+                },
+                {
+                    label: "القضايا الجارية",
+                    value: String(activeCases),
+                    sub: `مؤجلة/مغلقة: ${Math.max(0, casesList.length - activeCases)}`,
+                    gold: false
+                },
+                {
+                    label: "الموكلون المسجلون",
+                    value: String(clientsList.length),
+                    sub: "مرتبطون بملفات القضايا",
+                    gold: false
+                },
+                {
+                    label: "المواعيد والجلسات",
+                    value: String(appointmentsList.length),
+                    sub: "مرتبطة بالقضايا المسجلة",
+                    gold: false
+                },
+                {
+                    label: "إجمالي الفواتير",
+                    value: String(totalInvoicesAmount),
+                    sub: `عدد الفواتير: ${invoicesList.length}`,
+                    gold: false
+                }
+            ];
+
+            dash.innerHTML = "";
+            cards.forEach((card) => {
+                const div = document.createElement("div");
+                div.className = "stat-card" + (card.gold ? " stat-card-gold" : "");
+
+                const lbl = document.createElement("div");
+                lbl.className = "stat-label";
+                lbl.textContent = card.label;
+
+                const val = document.createElement("div");
+                val.className = "stat-value";
+                val.textContent = card.value;
+
+                const sub = document.createElement("div");
+                sub.className = "stat-sub";
+                sub.textContent = card.sub;
+
+                div.appendChild(lbl);
+                div.appendChild(val);
+                div.appendChild(sub);
+                dash.appendChild(div);
+            });
+        }
+
+        function renderAll() {
+            renderStatsDashboard();
+
+            const sec = getCurrentSection();
+            const allRecs = recordsBySection[sec.storageKey] || [];
+            const filtered = !searchQuery.trim()
+                ? allRecs
+                : allRecs.filter((item) => {
+                    const enriched = { ...item, __linkedCaseText: getCaseLabelById(item.relatedCaseId) };
+                    return Object.values(enriched).some((v) => String(v ?? "").toLowerCase().includes(searchQuery.toLowerCase()));
+                });
+
+            const navEl = document.getElementById("sidebarNav");
+            navEl.innerHTML = "";
+            sections.forEach((s) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "nav-btn" + (s.id === sec.id ? " active" : "");
+
+                const titleSpan = document.createElement("span");
+                titleSpan.textContent = s.title;
+
+                const countSpan = document.createElement("span");
+                countSpan.className = "nav-count";
+                countSpan.textContent = String((recordsBySection[s.storageKey] || []).length);
+
+                btn.appendChild(titleSpan);
+                btn.appendChild(countSpan);
+                btn.addEventListener("click", () => {
+                    activeTab = s.id;
+                    editingId = null;
+                    searchQuery = "";
+                    document.getElementById("searchInput").value = "";
+                    formValues = createInitialFormState(s);
+                    renderAll();
+                });
+                navEl.appendChild(btn);
+            });
+           document.getElementById("currentSectionTitle").textContent = sec.title;
+            document.getElementById("tableSectionHeading").textContent = sec.title;
+            document.getElementById("recordsCountBadge").textContent = String(allRecs.length);
+            document.getElementById("clearRecordsBtn").classList.toggle("hidden", allRecs.length === 0);
+            document.getElementById("deleteSectionBtn").classList.toggle("hidden", sections.length <= 1);
+
+            const formPanel = document.getElementById("dynamicFormPanel");
+            formPanel.innerHTML = "";
+            const clientsList = recordsBySection["legal_nx_clients"] || [];
+            const lawyersList = recordsBySection["legal_nx_lawyers"] || [];
+            const casesList = getCasesList();
+
+            sec.fields.forEach((field) => {
+                const val = formValues[field.key] ?? "";
+                if (sec.id === "cases" && field.key === "client") {
+                    const select = document.createElement("select");
+                    select.className = "form-input";
+                    const optDefault = document.createElement("option");
+                    optDefault.value = "";
+                    optDefault.textContent = "اختر الموكل (المدعي)...";
+                    select.appendChild(optDefault);
+                    clientsList.forEach((c) => {
+                        const opt = document.createElement("option");
+                        opt.value = c.name;
+                        opt.textContent = c.name;
+                        if (c.name === val) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                    select.addEventListener("change", (e) => {
+                        formValues[field.key] = e.target.value;
+                        formValues.lawyer = getLinkedLawyerForClient(e.target.value);
+                        renderAll();
+                    });
+                    formPanel.appendChild(select);
+                } else if (sec.id === "cases" && field.key === "relatedCaseId") {
+                    const select = document.createElement("select");
+                    select.className = "form-input";
+                    const optDefault = document.createElement("option");
+                    optDefault.value = "";
+                    optDefault.textContent = "ربط بقضية سابقة / مرتبطة...";
+                    select.appendChild(optDefault);
+                    casesList
+                        .filter((c) => String(c.id) !== String(editingId))
+                        .forEach((c) => {
+                            const opt = document.createElement("option");
+                            opt.value = String(c.id);
+                            opt.textContent = `${c.number ? c.number + " - " : ""}${c.title || "قضية"}`;
+                            if (String(c.id) === String(val)) opt.selected = true;
+                            select.appendChild(opt);
+                        });
+                    select.addEventListener("change", (e) => {
+                        const selectedId = e.target.value;
+                        formValues[field.key] = selectedId;
+                        const parentCase = casesList.find((c) => String(c.id) === String(selectedId));
+                        if (parentCase) {
+                            if (!formValues.client && parentCase.client) {
+                                formValues.client = parentCase.client;
+                            }
+                            if (!formValues.lawyer && parentCase.lawyer) {
+                                formValues.lawyer = parentCase.lawyer;
+                            }
+                            if (!formValues.defendant && parentCase.defendant) {
+                                formValues.defendant = parentCase.defendant;
+                 }
+                            renderAll();
+                        }
+                    });
+                    formPanel.appendChild(select);
+                } else if (field.key === "caseTitle" && field.type === "select") {
+                    const select = document.createElement("select");
+                    select.className = "form-input";
+                    const optDefault = document.createElement("option");
+                    optDefault.value = "";
+                    optDefault.textContent = field.label + "...";
+                    select.appendChild(optDefault);
+                    casesList.forEach((c) => {
+                        const labelText = `${c.number ? c.number + " - " : ""}${c.title || "قضية"}`;
+                        const opt = document.createElement("option");
+                        opt.value = labelText;
+                        opt.textContent = labelText;
+                        if (labelText === val) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                    select.addEventListener("change", (e) => {
+                        formValues[field.key] = e.target.value;
+                    });
+                    formPanel.appendChild(select);
+                } else if (field.type === "select" && Array.isArray(field.options)) {
+                    const select = document.createElement("select");
+                    select.className = "form-input";
+                    field.options.forEach((o) => {
+                        const opt = document.createElement("option");
+                        opt.value = o;
+                        opt.textContent = o;
+                        if (o === val) opt.selected = true;
+                        select.appendChild(opt);
+                    });
+                    select.addEventListener("change", (e) => {
+                        formValues[field.key] = e.target.value;
+                    });
+                    formPanel.appendChild(select);
+                } else {
+                    const input = document.createElement("input");
+                    input.type = field.type || "text";
+                    input.className = "form-input";
+                    input.placeholder = field.label;
+                    input.value = val;
+                    if (sec.id === "cases" && field.key === "lawyer" && lawyersList.length > 0) {
+                        input.setAttribute("list", "lawyersSuggestions");
+                        let dl = document.getElementById("lawyersSuggestions");
+                        if (!dl) {
+                            dl = document.createElement("datalist");
+                            dl.id = "lawyersSuggestions";
+                            document.body.appendChild(dl);
+                        }
+                        dl.innerHTML = lawyersList.map((l) => `<option value="${l.name}"></option>`).join("");
+                    }
+                    input.addEventListener("input", (e) => {
+                        formValues[field.key] = e.target.value;
+                    });
+                    formPanel.appendChild(input);
+                }
+            });
+
+            const btnsWrap = document.createElement("div");
+            btnsWrap.className = "form-btns";
+
+            const saveBtn = document.createElement("button");
+            saveBtn.type = "button";
+            saveBtn.className = "btn-save";
+            saveBtn.textContent = editingId ? "تحديث" : (sec.addButtonText || "حفظ");
+            saveBtn.addEventListener("click", handleSaveRecord);
+
+            const resetBtn = document.createElement("button");
+            resetBtn.type = "button";
+            resetBtn.className = "btn-reset";
+            resetBtn.textContent = "مسح";
+            resetBtn.addEventListener("click", () => {
+                editingId = null;
+                formValues = createInitialFormState(sec);
+                renderAll();
+            });
+
+            btnsWrap.appendChild(saveBtn);
+            btnsWrap.appendChild(resetBtn);
+            formPanel.appendChild(btnsWrap);
+           const thead = document.getElementById("tableHead");
+            thead.innerHTML = "";
+            const headTr = document.createElement("tr");
+            sec.columns.forEach((col) => {
+                const th = document.createElement("th");
+                th.textContent = col.label;
+                headTr.appendChild(th);
+            });
+            const actTh = document.createElement("th");
+            actTh.textContent = "إجراءات";
+            headTr.appendChild(actTh);
+            thead.appendChild(headTr);
+
+            const tbody = document.getElementById("tableBody");
+            tbody.innerHTML = "";
+            if (filtered.length === 0) {
+                const emptyTr = document.createElement("tr");
+                const emptyTd = document.createElement("td");
+                emptyTd.colSpan = sec.columns.length + 1;
+                emptyTd.className = "empty-cell";
+                emptyTd.textContent = sec.emptyText || "لا توجد سجلات.";
+                emptyTr.appendChild(emptyTd);
+                tbody.appendChild(emptyTr);
+            } else {
+                filtered.forEach((item, idx) => {
+                    const tr = document.createElement("tr");
+                    sec.columns.forEach((col) => {
+                        const td = document.createElement("td");
+                        let cellVal = "-";
+                        if (col.key === "__index") {
+                            cellVal = String(idx + 1);
+                        } else if (col.key === "__linkedCase") {
+                            cellVal = getCaseLabelById(item.relatedCaseId);
+                        } else {
+                            cellVal = String(item[col.key] || "-");
+                        }
+
+                        if (col.badge) {
+                            const span = document.createElement("span");
+                            span.className = "status-tag";
+                            span.textContent = cellVal;
+                            td.appendChild(span);
+                        } else if (col.relation && cellVal !== "-") {
+                            const span = document.createElement("span");
+                            span.className = "relation-tag";
+                            span.textContent = cellVal;
+                            td.appendChild(span);
+                        } else if (col.bold) {
+                            const strong = document.createElement("strong");
+                            strong.textContent = cellVal;
+                            td.appendChild(strong);
+                        } else {
+                            td.textContent = cellVal;
+                        }
+                        tr.appendChild(td);
+                    });
+
+                    const actTd = document.createElement("td");
+                    const group = document.createElement("div");
+                    group.className = "action-group";
+
+                    if (sec.isInvoice) {
+                        const qrBtn = document.createElement("button");
+                        qrBtn.type = "button";
+                        qrBtn.className = "btn-act btn-qr";
+                        qrBtn.textContent = "QR";
+                        qrBtn.addEventListener("click", () => openQrModal(item));
+                        group.appendChild(qrBtn);
+                    }
+
+                    const editBtn = document.createElement("button");
+                    editBtn.type = "button";
+                    editBtn.className = "btn-act btn-edit";
+                    editBtn.textContent = "تعديل";
+                    editBtn.addEventListener("click", () => {
+                        editingId = item.id;
+                        const next = {};
+                        sec.fields.forEach((f) => { next[f.key] = String(item[f.key] ?? ""); });
+                        formValues = next;
+                        renderAll();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                    });
+            const delBtn = document.createElement("button");
+                    delBtn.type = "button";
+                    delBtn.className = "btn-act btn-del";
+                    delBtn.textContent = "حذف";
+                    delBtn.addEventListener("click", () => {
+                        deleteConfirm = { type: "single", id: item.id };
+                        document.getElementById("deleteModal").classList.remove("hidden");
+                    });
+
+                    group.appendChild(editBtn);
+                    group.appendChild(delBtn);
+                    actTd.appendChild(group);
+                    tr.appendChild(actTd);
+                    tbody.appendChild(tr);
+                });
+            }
+
+            renderConsultations();
+        }
+
+        async function handleSaveRecord() {
+            const sec = getCurrentSection();
+            for (const field of sec.fields) {
+                if (field.required && !(formValues[field.key] || "").trim()) {
+                    alert(`الحقل "${field.label}" مطلوب.`);
+                    return;
+                }
+            }
+            const payload = {};
+            sec.fields.forEach((f) => {
+                payload[f.key] = String(formValues[f.key] || "").trim();
+            });
+            if (sec.id === "cases" && !payload.lawyer && payload.client) {
+                payload.lawyer = getLinkedLawyerForClient(payload.client);
+            }
+
+            const routeName = getApiRouteForSection(sec);
+            const list = recordsBySection[sec.storageKey] || [];
+
+            if (routeName && backendConnected) {
+                try {
+                    if (editingId) {
+                        const updatedItem = await apiRequest(`/${routeName}/${editingId}`, {
+                            method: "PUT",
+                            body: JSON.stringify(payload)
+                        });
+                        recordsBySection[sec.storageKey] = list.map((item) =>
+                            String(item.id) === String(editingId) ? updatedItem : item
+                        );
+                    } else {
+                        const createdItem = await apiRequest(`/${routeName}`, {
+                            method: "POST",
+                            body: JSON.stringify(payload)
+                        });
+                        recordsBySection[sec.storageKey] = [...list, createdItem];
+                    }
+                    persistRecordsLocal(sec.storageKey);
+                    editingId = null;
+                    formValues = createInitialFormState(sec);
+                    renderAll();
+                    return;
+                } catch (err) {
+                    alert(err.message);
+                    return;
+                }
+            }
+
+            const localItem = { id: editingId ?? (Date.now() + Math.floor(Math.random() * 1000)), ...payload };
+            recordsBySection[sec.storageKey] = editingId
+                ? list.map((item) => (String(item.id) === String(editingId) ? localItem : item))
+                : [...list, localItem];
+            persistRecordsLocal(sec.storageKey);
+            editingId = null;
+            formValues = createInitialFormState(sec);
+            renderAll();
+        }
+
+        function renderConsultations() {
+            const container = document.getElementById("consultationsList");
+            container.innerHTML = "";
+            consultations.forEach((c) => {
+                const row = document.createElement("div");
+                row.className = "consult-item";
+
+                const info = document.createElement("div");
+                const titleEl = document.createElement("strong");
+                titleEl.style.cssText = "color: #78350f; display: block; margin-bottom: 4px;";
+                titleEl.textContent = "نتيجة التحليل: " + c.category;
+
+                const textEl = document.createElement("div");
+                textEl.style.marginBottom = "4px";
+                textEl.textContent = c.text;
+               const metaEl = document.createElement("div");
+                metaEl.style.color = "#475569";
+                metaEl.textContent = `المواد: ${c.articles} | المستندات: ${c.docs}`;
+
+                info.appendChild(titleEl);
+                info.appendChild(textEl);
+                info.appendChild(metaEl);
+
+                const convertBtn = document.createElement("button");
+                convertBtn.type = "button";
+                convertBtn.className = "btn-convert";
+                convertBtn.textContent = "تحويل إلى قضية";
+                convertBtn.addEventListener("click", async () => {
+                    const casesList = getCasesList();
+                    const casePayload = {
+                        number: "Q-" + String(casesList.length + 1).padStart(4, "0"),
+                        title: `[${c.category}] ${c.text.slice(0, 40)}`,
+                        relatedCaseId: "",
+                        client: "",
+                        lawyer: "",
+                        defendant: "",
+                        status: "جارية"
+                    };
+
+                    try {
+                        if (backendConnected) {
+                            const createdCase = await apiRequest("/cases", {
+                                method: "POST",
+                                body: JSON.stringify(casePayload)
+                            });
+                            recordsBySection["legal_nx_cases"] = [createdCase, ...casesList];
+                            await apiRequest(`/consultations/${c.id}`, { method: "DELETE" });
+                        } else {
+                            recordsBySection["legal_nx_cases"] = [{ id: Date.now(), ...casePayload }, ...casesList];
+                        }
+                        persistRecordsLocal("legal_nx_cases");
+                        consultations = consultations.filter((item) => String(item.id) !== String(c.id));
+                        persistConsultationsLocal();
+                        activeTab = "cases";
+                        editingId = null;
+                        formValues = createInitialFormState(getCurrentSection());
+                        renderAll();
+                    } catch (err) {
+                        alert(err.message);
+                    }
+                });
+
+                row.appendChild(info);
+                row.appendChild(convertBtn);
+                container.appendChild(row);
+            });
+        }
+
+        function drawLocalCodeCanvas(canvas, text) {
+            const ctx = canvas.getContext("2d");
+            const size = canvas.width;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, size, size);
+
+            let hash = 2166136261;
+            for (let i = 0; i < text.length; i++) {
+                hash ^= text.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            const cells = 21;
+            const margin = 16;
+            const cellSize = Math.floor((size - margin * 2) / cells);
+            const offset = Math.floor((size - cellSize * cells) / 2);
+
+            ctx.fillStyle = "#0f172a";
+
+            function drawFinder(r0, c0) {
+                for (let r = 0; r < 7; r++) {
+                    for (let c = 0; c < 7; c++) {
+                        const border = r === 0 || r === 6 || c === 0 || c === 6;
+                        const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                        if (border || center) {
+                            ctx.fillRect(offset + (c0 + c) * cellSize, offset + (r0 + r) * cellSize, cellSize, cellSize);
+                        }
+                    }
+                }
+            }
+
+            drawFinder(0, 0);
+            drawFinder(0, cells - 7);
+            drawFinder(cells - 7, 0);
+
+            for (let r = 0; r < cells; r++) {
+                      for (let c = 0; c < cells; c++) {
+                    const inTopLeft = r < 8 && c < 8;
+                    const inTopRight = r < 8 && c >= cells - 8;
+                    const inBottomLeft = r >= cells - 8 && c < 8;
+                    if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+                    const charCode = text.charCodeAt((r * cells + c) % Math.max(1, text.length));
+                    const mix = (hash ^ Math.imul(r + 1, 73856093) ^ Math.imul(c + 1, 19349663) ^ Math.imul(charCode, 83492791)) >>> 0;
+                    if ((mix % 3) === 0) {
+                        ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+        }
+
+        function openQrModal(item) {
+            const summary = Object.entries(item)
+                .filter(([k]) => !["id", "createdBy", "createdByRole", "createdAt", "updatedAt", "updatedBy"].includes(k))
+                .map(([k, v]) => `${k}: ${v}`)
+                .join(" | ");
+            document.getElementById("qrModalTitle").textContent = "فاتورة: " + (item.number || "");
+            document.getElementById("qrModalSummary").textContent = summary;
+            const canvas = document.getElementById("qrModalCanvas");
+            drawLocalCodeCanvas(canvas, summary || "INVOICE");
+            document.getElementById("qrModal").classList.remove("hidden");
+        }
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const u = document.getElementById("usernameInput").value.trim();
+            const p = document.getElementById("passwordInput").value;
+            const role = document.getElementById("roleSelect").value;
+            if (u === VALID_USER && p === VALID_PASS) {
+                currentActor = { role, userName: u };
+                document.getElementById("loginError").classList.add("hidden");
+                document.getElementById("loginView").classList.add("hidden");
+                document.getElementById("appView").classList.remove("hidden");
+                await initState();
+                renderAll();
+            } else {
+                document.getElementById("loginError").classList.remove("hidden");
+            }
+        });
+
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            document.getElementById("appView").classList.add("hidden");
+            document.getElementById("loginView").classList.remove("hidden");
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderAll();
+        });
+
+        document.getElementById("analyzeConsultBtn").addEventListener("click", () => {
+            const text = document.getElementById("consultTextarea").value.trim();
+            if (!text) return;
+            const btn = document.getElementById("analyzeConsultBtn");
+            btn.disabled = true;
+            btn.textContent = "جاري التحليل...";
+
+            setTimeout(async () => {
+                let category = "استشارة قانونية عامة";
+                let articles = "بحسب الوقائع والمستندات";
+                let docs = "صورة الهوية وأي أوراق";
+                if (/عقد|إيجار|تعويض|دين|ملكية|بيع/.test(text)) {
+                    category = "قضية مدنية";
+                    articles = "أحكام الالتزامات والعقود";
+                    docs = "نسخة العقد، إثبات الضرر";
+                } else if (/طلاق|نفقة|حضانة|زواج|مهر|إرث/.test(text)) {
+                    category = "أحوال شخصية";
+                    articles = "قانون الأحوال الشخصية";
+                    docs = "وثيقة الزواج، إثبات الدخل";
+                } else if (/راتب|أجر|فصل|عمل|إجازة/.test(text)) {
+                    category = "قضية عمالية";
+                   articles = "قانون العمل وحماية الأجور";
+                    docs = "عقد العمل، كشوف الرواتب";
+                } else if (/سرقة|اعتداء|تهديد|احتيال/.test(text)) {
+                    category = "قضية جزائية";
+                    articles = "قانون العقوبات";
+                    docs = "تقرير طبي، محضر ضبط";
+                }
+
+                const consultPayload = { text, category, articles, docs };
+                try {
+                    if (backendConnected) {
+                        const created = await apiRequest("/consultations", {
+                            method: "POST",
+                            body: JSON.stringify(consultPayload)
+                        });
+                        consultations = [created, ...consultations];
+                    } else {
+                        consultations = [{ id: Date.now(), ...consultPayload }, ...consultations];
+                    }
+                    persistConsultationsLocal();
+                    document.getElementById("consultTextarea").value = "";
+                } catch (err) {
+                    alert(err.message);
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "تحليل وحفظ الاستشارة";
+                    renderConsultations();
+                }
+            }, 400);
+        });
+
+        document.getElementById("addSectionBtn").addEventListener("click", () => {
+            const title = (window.prompt("أدخلي اسم القسم الجديد:") || "").trim();
+            if (!title) return;
+            const rawFields = window.prompt("أدخلي أسماء الحقول مفصولة بفاصلة:", "العنوان, التفاصيل, الحالة");
+            const labels = (rawFields || "العنوان, التفاصيل").split(",").map((s) => s.trim()).filter(Boolean);
+            const id = "custom_" + Date.now();
+            const fields = labels.map((label, i) => ({ key: "f_" + i, label, type: "text", required: i === 0 }));
+            const columns = [{ key: "__index", label: "#" }, ...fields.map((f, i) => ({ key: f.key, label: f.label, bold: i === 0 }))];
+            const newSec = { id, title, storageKey: "legal_nx_sec_" + id, addButtonText: "حفظ السجل", emptyText: "لا توجد سجلات", fields, columns };
+            sections.push(newSec);
+            recordsBySection[newSec.storageKey] = [];
+            persistRecordsLocal(newSec.storageKey);
+            persistSectionsLocal();
+            activeTab = id;
+            editingId = null;
+            formValues = createInitialFormState(newSec);
+            renderAll();
+        });
+
+        document.getElementById("renameSectionBtn").addEventListener("click", () => {
+            const sec = getCurrentSection();
+            const nextName = (window.prompt("أدخلي الاسم الجديد للقسم:", sec.title) || "").trim();
+            if (!nextName) return;
+            sec.title = nextName;
+            persistSectionsLocal();
+            renderAll();
+        });
+
+        document.getElementById("clearRecordsBtn").addEventListener("click", () => {
+            deleteConfirm = { type: "clear", id: null };
+            document.getElementById("deleteModal").classList.remove("hidden");
+        });
+
+        document.getElementById("deleteSectionBtn").addEventListener("click", () => {
+            const sec = getCurrentSection();
+            deleteConfirm = { type: "section", id: sec.id };
+            document.getElementById("deleteModal").classList.remove("hidden");
+        });
+
+        document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+            deleteConfirm = { type: null, id: null };
+            document.getElementById("deleteModal").classList.add("hidden");
+        });
+
+        document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+            const sec = getCurrentSection();
+            const routeName = getApiRouteForSection(sec);
+              try {
+                if (deleteConfirm.type === "single") {
+                    if (routeName && backendConnected) {
+                        await apiRequest(`/${routeName}/${deleteConfirm.id}`, { method: "DELETE" });
+                    }
+                    recordsBySection[sec.storageKey] = (recordsBySection[sec.storageKey] || []).filter(
+                        (i) => String(i.id) !== String(deleteConfirm.id)
+                    );
+                    persistRecordsLocal(sec.storageKey);
+                    if (String(editingId) === String(deleteConfirm.id)) {
+                        editingId = null;
+                        formValues = createInitialFormState(sec);
+                    }
+                } else if (deleteConfirm.type === "clear") {
+                    const currentList = recordsBySection[sec.storageKey] || [];
+                    if (routeName && backendConnected) {
+                        for (const row of currentList) {
+                            await apiRequest(`/${routeName}/${row.id}`, { method: "DELETE" });
+                        }
+                    }
+                    recordsBySection[sec.storageKey] = [];
+                    persistRecordsLocal(sec.storageKey);
+                    editingId = null;
+                    formValues = createInitialFormState(sec);
+                } else if (deleteConfirm.type === "section") {
+                    try { localStorage.removeItem(sec.storageKey); } catch {}
+                    delete recordsBySection[sec.storageKey];
+                    sections = sections.filter((s) => s.id !== sec.id);
+                    persistSectionsLocal();
+                    activeTab = sections[0].id;
+                    editingId = null;
+                    formValues = createInitialFormState(sections[0]);
+                }
+            } catch (err) {
+                alert(err.message);
+            }
+
+            deleteConfirm = { type: null, id: null };
+            document.getElementById("deleteModal").classList.add("hidden");
+            renderAll();
+        });
+
+        document.getElementById("printQrBtn").addEventListener("click", () => {
+            window.print();
+        });
+
+        document.getElementById("closeQrBtn").addEventListener("click", () => {
+            document.getElementById("qrModal").classList.add("hidden");
+        });
+
+        document.getElementById("exportBtn").addEventListener("click", () => {
+            const payload = {
+                sections,
+                recordsBySection,
+                consultations
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "almizan-firestore-backup.json";
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        document.getElementById("importBtn").addEventListener("click", () => {
+            document.getElementById("importFileInput").click();
+        });
+
+        document.getElementById("importFileInput").addEventListener("change", async (e) => {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || "{}"));
+                    if (Array.isArray(parsed.sections) && parsed.sections.length > 0) {
+                        sections = parsed.sections;
+                        persistSectionsLocal();
+                    }
+                    if (parsed.recordsBySection && typeof parsed.recordsBySection === "object") {
+                        for (const [k, list] of Object.entries(parsed.recordsBySection)) {
+             if (Array.isArray(list)) {
+                                recordsBySection[k] = list;
+                                persistRecordsLocal(k);
+                            }
+                        }
+                    }
+                    if (Array.isArray(parsed.consultations)) {
+                        consultations = parsed.consultations;
+                        persistConsultationsLocal();
+                    }
+                    renderAll();
+                    alert("تم الاستيراد وحفظ البيانات بنجاح.");
+                } catch {
+                    alert("ملف النسخ غير صالح.");
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = "";
+        });
+
+        window.addEventListener("online", setBannerState);
+        window.addEventListener("offline", setBannerState);
+        setBannerState();
+    </script>
+</body>
+</html>
