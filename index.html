@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -19,6 +19,8 @@
             --gold-2: #f59e0b;
             --gold-dark: #92400e;
             --danger: #dc2626;
+            --success: #15803d;
+            --warning: #b45309;
         }
 
         * {
@@ -52,7 +54,7 @@
 
         .login-card {
             width: 100%;
-            max-width: 430px;
+            max-width: 450px;
             border-radius: 24px;
             border: 1px solid rgba(251, 191, 36, 0.25);
             background-color: rgba(13, 21, 38, 0.94);
@@ -79,13 +81,13 @@
             font-size: 24px;
             font-weight: 900;
             color: #ffffff;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .login-form {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 15px;
             text-align: right;
         }
 
@@ -94,7 +96,7 @@
             font-size: 13px;
             font-weight: 700;
             color: #cbd5e1;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
         }
 
         .login-input {
@@ -102,15 +104,54 @@
             border-radius: 12px;
             border: 1px solid #26344d;
             background-color: rgba(6, 11, 20, 0.9);
-            padding: 12px 16px;
+            padding: 11px 15px;
             font-size: 14px;
             color: #ffffff;
             outline: none;
             transition: border-color 0.2s;
+            font-family: inherit;
         }
 
         .login-input:focus {
             border-color: #fbbf24;
+        }
+
+        .quick-roles-box {
+            background-color: rgba(15, 23, 42, 0.75);
+            border: 1px dashed rgba(251, 191, 36, 0.35);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: right;
+        }
+
+        .quick-roles-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #fcd34d;
+            margin-bottom: 8px;
+        }
+
+        .quick-roles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+.btn-quick-role {
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            background-color: rgba(251, 191, 36, 0.08);
+            color: #f8fafc;
+            border-radius: 9px;
+            padding: 6px 4px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-quick-role:hover {
+            background-color: rgba(251, 191, 36, 0.22);
+            color: #fde047;
         }
 
         .btn-gold {
@@ -131,7 +172,7 @@
         }
 
         .error-box {
-            margin-top: 12px;
+            margin-top: 10px;
             border-radius: 12px;
             border: 1px solid rgba(239, 68, 68, 0.45);
             background-color: rgba(239, 68, 68, 0.16);
@@ -140,11 +181,17 @@
             font-size: 13px;
             color: #fca5a5;
         }
-      .status-banner {
+
+        .status-banner {
             text-align: center;
-            padding: 7px 12px;
+            padding: 8px 14px;
             font-size: 13px;
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
         .status-online {
@@ -154,8 +201,19 @@
         }
 
         .status-offline {
-            background-color: #dc2626;
-            color: #ffffff;
+            background-color: #fef3c7;
+            color: #92400e;
+            border-bottom: 1px solid #fde68a;
+        }
+
+        .urgent-pill {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
         }
 
         .app-shell {
@@ -164,7 +222,7 @@
         }
 
         .sidebar {
-            width: 260px;
+            width: 268px;
             flex-shrink: 0;
             background: linear-gradient(180deg, var(--bg-darker), var(--bg-dark));
             padding: 18px 16px;
@@ -180,7 +238,7 @@
             gap: 12px;
             border-bottom: 1px solid #1e293b;
             padding-bottom: 16px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .sidebar-logo {
@@ -201,18 +259,36 @@
             font-weight: 900;
         }
 
+        .actor-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+
+        .actor-name {
+            font-weight: 800;
+            color: #fde047;
+        }
+
+        .actor-role {
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+
         .nav-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
-
-        .nav-btn {
+.nav-btn {
             width: 100%;
             border: none;
             background: transparent;
             border-radius: 12px;
-            padding: 11px 14px;
+            padding: 10px 14px;
             font-size: 13.5px;
             font-weight: 700;
             color: #e2e8f0;
@@ -243,7 +319,7 @@
         }
 
         .sidebar-actions {
-            margin-top: 18px;
+            margin-top: 16px;
             padding-top: 14px;
             border-top: 1px solid #1e293b;
             display: flex;
@@ -286,10 +362,10 @@
         }
 
         .btn-logout {
-            margin-top: 16px;
+            margin-top: 14px;
             width: 100%;
             border: 1px solid rgba(239, 68, 68, 0.45);
-         background-color: rgba(239, 68, 68, 0.12);
+            background-color: rgba(239, 68, 68, 0.12);
             color: #fca5a5;
             border-radius: 12px;
             padding: 9px 12px;
@@ -309,7 +385,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
             gap: 14px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
         .stat-card {
@@ -344,6 +420,42 @@
         .stat-card-gold {
             background: linear-gradient(135deg, #fffbeb, #fef3c7);
             border-color: #fcd34d;
+        }
+
+        .alerts-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+.alert-card {
+            background-color: #ffffff;
+            border-right: 4px solid var(--gold-2);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            border-left: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-card.urgent {
+            border-right-color: var(--danger);
+            background-color: #fef2f2;
+        }
+
+        .alert-title {
+            font-size: 13.5px;
+            font-weight: 800;
+        }
+
+        .alert-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
         }
 
         .card-box {
@@ -419,12 +531,31 @@
             gap: 12px;
         }
 
+        .consult-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
         .btn-convert {
             border: none;
             border-radius: 10px;
             background-color: var(--bg-dark);
             color: #fde047;
             padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .btn-memo {
+            border: 1px solid #d97706;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #92400e;
+            padding: 7px 12px;
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
@@ -445,13 +576,13 @@
             gap: 12px;
             box-shadow: 0 4px 12px rgba(13, 22, 41, 0.14);
         }
-            .banner-sub {
+
+        .banner-sub {
             font-size: 12px;
             color: #94a3b8;
             font-weight: 700;
         }
-
-        .banner-title {
+.banner-title {
             font-size: 20px;
             font-weight: 900;
         }
@@ -503,7 +634,32 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .filter-chip {
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #334155;
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .filter-chip.active {
+            background-color: var(--bg-dark);
+            color: #fde047;
+            border-color: var(--bg-dark);
         }
 
         .search-input {
@@ -512,7 +668,7 @@
             border-radius: 12px;
             padding: 9px 14px;
             font-size: 13.5px;
-            min-width: 220px;
+            min-width: 240px;
             font-family: inherit;
             outline: none;
         }
@@ -583,8 +739,7 @@
             border-collapse: collapse;
             text-align: right;
         }
-
-        .data-table th {
+.data-table th {
             background-color: var(--bg-subtle);
             border-bottom: 1px solid var(--border-color);
             padding: 12px;
@@ -602,7 +757,8 @@
         .data-table tr:hover td {
             background-color: #f8fafc;
         }
-      .empty-cell {
+
+        .empty-cell {
             text-align: center;
             padding: 32px 12px !important;
             color: var(--text-muted);
@@ -616,6 +772,17 @@
             border-radius: 999px;
             font-size: 12px;
             font-weight: 700;
+            display: inline-block;
+        }
+
+        .status-tag.warn {
+            background-color: #fef3c7;
+            color: #b45309;
+        }
+
+        .status-tag.danger {
+            background-color: #fee2e2;
+            color: #b91c1c;
         }
 
         .relation-tag {
@@ -663,7 +830,7 @@
             background-color: #ffffff;
             border-radius: 18px;
             padding: 24px;
-            max-width: 400px;
+            max-width: 480px;
             width: 100%;
             text-align: center;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
@@ -678,7 +845,9 @@
         .modal-text {
             font-size: 13.5px;
             color: var(--text-muted);
-            margin-bottom: 18px;
+            margin-bottom: 16px;
+            text-align: right;
+            white-space: pre-line;
         }
 
         .modal-btns {
@@ -721,8 +890,7 @@
             border: 1px solid var(--border-color);
             background-color: #ffffff;
         }
-
-        @media (max-width: 900px) {
+@media (max-width: 900px) {
             .app-shell {
                 flex-direction: column;
             }
@@ -753,7 +921,7 @@
 </head>
 <body>
     <div id="loginView" class="login-screen">
-         <div class="login-card">
+        <div class="login-card">
             <div class="brand-pill">⚖️ الميزان الذكي</div>
             <h1 class="login-title">تسجيل الدخول</h1>
             <form id="loginForm" class="login-form">
@@ -773,14 +941,24 @@
                     <label class="field-label" for="passwordInput">كلمة المرور</label>
                     <input id="passwordInput" type="password" dir="ltr" value="Admin@12345" class="login-input" style="text-align: left;">
                 </div>
+
+                <div class="quick-roles-box">
+                    <div class="quick-roles-title">تعبئة سريعة لحسابات الأدوار الثلاثة:</div>
+                    <div class="quick-roles-grid">
+                        <button type="button" class="btn-quick-role" data-preset="مدير|admin|Admin@12345">مدير (admin)</button>
+                        <button type="button" class="btn-quick-role" data-preset="محامي|lawyer|Lawyer@12345">محامي (lawyer)</button>
+                        <button type="button" class="btn-quick-role" data-preset="سكرتير|secretary|Sec@12345">سكرتير (secretary)</button>
+                    </div>
+                </div>
+
                 <button type="submit" class="btn-gold">دخول</button>
-                <div id="loginError" class="error-box hidden">خطأ في البيانات</div>
+                <div id="loginError" class="error-box hidden">خطأ في اسم المستخدم أو الدور الوظيفي أو كلمة المرور</div>
             </form>
         </div>
     </div>
 
     <div id="appView" class="hidden">
-        <div id="dbStatusBanner" class="status-banner status-online">☁️ متصل بقاعدة بيانات Cloud Firestore عبر الباك إند (localhost:4000)</div>
+        <div id="dbStatusBanner" class="status-banner status-online">☁️ متصل بقاعدة بيانات Cloud Firestore (almizan-fb8d5)</div>
 
         <div class="app-shell">
             <aside class="sidebar">
@@ -790,13 +968,18 @@
                         <div class="sidebar-title">الميزان الذكي</div>
                     </div>
 
+                    <div class="actor-card">
+                        <div id="actorDisplay" class="actor-name">المستخدم: admin</div>
+                        <div id="rolePermissionsNote" class="actor-role">الصلاحية: إدارة كاملة</div>
+                    </div>
+
                     <nav id="sidebarNav" class="nav-list"></nav>
 
                     <div class="sidebar-actions">
                         <button id="addSectionBtn" type="button" class="btn-add-sec">+ إضافة قسم جديد</button>
                         <div class="backup-row">
                             <button id="exportBtn" type="button" class="btn-backup">تصدير JSON</button>
-                            <button id="importBtn" type="button" class="btn-backup">استيراد JSON</button>
+<button id="importBtn" type="button" class="btn-backup">استيراد JSON</button>
                             <input id="importFileInput" type="file" accept="application/json" class="hidden">
                         </div>
                     </div>
@@ -807,6 +990,8 @@
 
             <main class="main-area">
                 <section id="statsDashboard" class="stats-grid"></section>
+
+                <section id="alertsStrip" class="alerts-strip"></section>
 
                 <section class="card-box">
                     <h2 class="section-heading">المساعد القانوني الذكي</h2>
@@ -829,11 +1014,14 @@
                         <div id="recordsCountBadge" class="counter-badge">0</div>
                     </div>
                 </div>
-             <section class="card-box">
+
+                <section class="card-box">
                     <div class="table-toolbar">
                         <h2 id="tableSectionHeading" class="section-heading" style="margin-bottom: 0;"></h2>
                         <input id="searchInput" type="text" placeholder="بحث..." class="search-input">
                     </div>
+
+                    <div id="statusFilterRow" class="filter-row hidden"></div>
 
                     <div id="dynamicFormPanel" class="form-panel"></div>
 
@@ -851,7 +1039,7 @@
     <div id="deleteModal" class="modal-overlay hidden">
         <div class="modal-card">
             <h3 class="modal-title" style="color: var(--danger);">تأكيد الحذف</h3>
-            <p class="modal-text">هل أنت متأكد من تنفيذ هذا الإجراء؟ لا يمكن التراجع عنه.</p>
+            <p class="modal-text" style="text-align: center;">هل أنت متأكد من تنفيذ هذا الإجراء؟ لا يمكن التراجع عنه.</p>
             <div class="modal-btns">
                 <button id="confirmDeleteBtn" type="button" class="btn-confirm-del">تأكيد الحذف</button>
                 <button id="cancelDeleteBtn" type="button" class="btn-cancel">إلغاء</button>
@@ -870,18 +1058,29 @@
             </div>
         </div>
     </div>
+<div id="memoModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h3 id="memoModalTitle" class="modal-title"></h3>
+            <p id="memoModalBody" class="modal-text"></p>
+            <div class="modal-btns">
+                <button id="copyMemoBtn" type="button" class="btn-save" style="padding: 9px 18px;">نسخ المسودة</button>
+                <button id="closeMemoBtn" type="button" class="btn-cancel" style="padding: 9px 18px;">إغلاق</button>
+            </div>
+        </div>
+    </div>
 
-    <script>
-       const API_BASE = "https://almizan-backend.onrender.com/api";
-        const VALID_USER = "admin";
-        const VALID_PASS = "Admin@12345";
+    <script type="module">
+        const ACCOUNTS = {
+            "admin": { pass: "Admin@12345", defaultRole: "مدير", label: "مدير النظام" },
+            "lawyer": { pass: "Lawyer@12345", defaultRole: "محامي", label: "المحامي القانوني" },
+            "secretary": { pass: "Sec@12345", defaultRole: "سكرتير", label: "سكرتير المكتب" }
+        };
         const SECTIONS_STORAGE_KEY = "legal_nextjs_sections_v1";
         const CONSULTS_STORAGE_KEY = "smart_legal_consultations";
 
         const DEFAULT_SECTIONS = [
             {
                 id: "cases",
-                routeName: "cases",
                 title: "القضايا والمدعى عليهم",
                 storageKey: "legal_nx_cases",
                 addButtonText: "حفظ القضية",
@@ -893,6 +1092,7 @@
                     { key: "client", label: "اسم الموكل (المدعي)", type: "text", required: true },
                     { key: "lawyer", label: "المحامي المسؤول (تلقائي)", type: "text" },
                     { key: "defendant", label: "اسم المدعى عليه", type: "text" },
+                    { key: "nextSessionDate", label: "موعد الجلسة القادمة", type: "date" },
                     { key: "status", label: "الحالة", type: "select", options: ["جارية", "مؤجلة", "مغلقة"] }
                 ],
                 columns: [
@@ -901,13 +1101,13 @@
                     { key: "__linkedCase", label: "القضية المرتبطة", relation: true },
                     { key: "client", label: "الموكل" },
                     { key: "lawyer", label: "المحامي المسؤول" },
+                    { key: "nextSessionDate", label: "الجلسة القادمة" },
                     { key: "status", label: "الحالة", badge: true }
                 ]
             },
             {
                 id: "appointments",
-                routeName: "appointments",
-                  title: "المواعيد والجلسات",
+                title: "المواعيد والجلسات",
                 storageKey: "legal_nx_appointments",
                 addButtonText: "حفظ الموعد",
                 emptyText: "لا توجد مواعيد مسجلة.",
@@ -928,8 +1128,7 @@
                 ]
             },
             {
-                id: "clients",
-                routeName: "clients",
+id: "clients",
                 title: "الموكلون",
                 storageKey: "legal_nx_clients",
                 addButtonText: "حفظ الموكل",
@@ -986,7 +1185,6 @@
             },
             {
                 id: "invoices",
-                 routeName: "invoices",
                 title: "الفواتير و QR",
                 storageKey: "legal_nx_invoices",
                 addButtonText: "حفظ الفاتورة",
@@ -1009,11 +1207,14 @@
             }
         ];
 
+        function escapeAttr(val) {
+            return String(val ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
         function cloneSections(list) {
             return JSON.parse(JSON.stringify(list));
         }
-
-        function createInitialFormState(sec) {
+function createInitialFormState(sec) {
             const state = {};
             if (!sec) return state;
             sec.fields.forEach((f) => {
@@ -1037,44 +1238,75 @@
         let formValues = {};
         let editingId = null;
         let searchQuery = "";
+        let activeStatusFilter = "الكل";
         let consultations = [];
         let deleteConfirm = { type: null, id: null };
-        let backendConnected = false;
+        let cloudConnected = false;
         let currentActor = { role: "مدير", userName: "admin" };
 
-        function getActorHeaders() {
-            return {
-                "Content-Type": "application/json",
-                "x-user-role": encodeURIComponent(currentActor.role),
-                "x-user-name": encodeURIComponent(currentActor.userName)
+        let firestoreApi = null;
+        try {
+            const [{ initializeApp }, fs] = await Promise.all([
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+            ]);
+            const firebaseConfig = {
+                apiKey: "AIzaSyCiOWxhrwH0FE_r3TO-Kn79APTieyAGYB8",
+                authDomain: "almizan-fb8d5.firebaseapp.com",
+                projectId: "almizan-fb8d5",
+                storageBucket: "almizan-fb8d5.firebasestorage.app",
+                messagingSenderId: "893653135812",
+                appId: "1:893653135812:web:eb573dbc6c99506c3cf491",
+                measurementId: "G-6HQPGPV19E"
             };
+            const app = initializeApp(firebaseConfig);
+            const db = fs.getFirestore(app);
+            firestoreApi = { db, ...fs };
+        } catch (err) {
+            console.warn("Firebase SDK unavailable, running local-first mode:", err);
+            firestoreApi = null;
         }
 
-        async function apiRequest(endpoint, options = {}) {
-            const res = await fetch(`${API_BASE}${endpoint}`, {
-                ...options,
-                headers: {
-                    ...getActorHeaders(),
-                    ...(options.headers || {})
-                }
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) {
-                throw new Error(data.error || `خطأ في الخادم (${res.status})`);
+        function canDeleteRecord() {
+            return currentActor.role === "مدير" || currentActor.role === "محامي";
+        }
+
+        function canManageSections() {
+            return currentActor.role === "مدير";
+        }
+
+        function getUpcomingSessionsCount() {
+            const casesList = recordsBySection["legal_nx_cases"] || [];
+            const apptsList = recordsBySection["legal_nx_appointments"] || [];
+            const today = new Date().toISOString().slice(0, 10);
+            const caseDates = casesList.filter((c) => c.nextSessionDate && c.nextSessionDate >= today).length;
+            const apptDates = apptsList.filter((a) => a.date && a.date >= today).length;
+            return caseDates + apptDates;
+        }
+
+        function setBannerState() {
+            const banner = document.getElementById("dbStatusBanner");
+            const upcomingCount = getUpcomingSessionsCount();
+            const alertBadgeHtml = upcomingCount > 0
+                ? `<span class="urgent-pill">⏰ جلسات ومواعيد قادمة: ${upcomingCount}</span>`
+                : "";
+
+            if (!navigator.onLine || !cloudConnected || !firestoreApi) {
+                banner.className = "status-banner status-offline";
+                banner.innerHTML = `<span>⚠️ وضع الحفظ المحلي السريع (يعمل بدون إنترنت) | الدور: ${currentActor.role}</span>${alertBadgeHtml}`;
+            } else {
+                banner.className = "status-banner status-online";
+                banner.innerHTML = `<span>☁️ متصل بقاعدة بيانات Cloud Firestore (almizan-fb8d5) | الدور: ${currentActor.role}</span>${alertBadgeHtml}`;
             }
-            return data;
-        }
 
-       function setBannerState() {
-  const banner = document.getElementById("dbStatusBanner");
-  if (!navigator.onLine) {
-    banner.className = "status-banner status-offline";
-    banner.textContent = "⚠️ وضع عدم الاتصال — تعمل النسخة المحلية مؤقتاً";
-  } else {
-    banner.className = "status-banner status-online";
-    banner.textContent = `✅ متصل بالنظام | الدور: ${currentActor.role}`;
-  }
-}
+            document.getElementById("actorDisplay").textContent = `المستخدم: ${currentActor.userName} (${currentActor.role})`;
+const permText = currentActor.role === "مدير"
+                ? "الصلاحية: إدارة كاملة + الأقسام والحذف"
+                : currentActor.role === "محامي"
+                    ? "الصلاحية: إدارة القضايا والاستشارات والحذف"
+                    : "الصلاحية: إدخال وتحديث البيانات والمواعيد";
+            document.getElementById("rolePermissionsNote").textContent = permText;
+        }
 
         function persistSectionsLocal() {
             try { localStorage.setItem(SECTIONS_STORAGE_KEY, JSON.stringify(sections)); } catch {}
@@ -1083,29 +1315,144 @@
         function persistRecordsLocal(storageKey) {
             try { localStorage.setItem(storageKey, JSON.stringify(recordsBySection[storageKey] || [])); } catch {}
         }
-         function persistConsultationsLocal() {
+
+        function persistConsultationsLocal() {
             try { localStorage.setItem(CONSULTS_STORAGE_KEY, JSON.stringify(consultations)); } catch {}
         }
 
-        function getApiRouteForSection(sec) {
-            const mapped = {
-                cases: "cases",
-                appointments: "appointments",
-                clients: "clients",
-                invoices: "invoices"
-            };
-            return sec.routeName || mapped[sec.id] || null;
+        async function saveSectionsToCloud() {
+            persistSectionsLocal();
+            if (!firestoreApi || !navigator.onLine) {
+                cloudConnected = false;
+                setBannerState();
+                return;
+            }
+            try {
+                const { db, doc, setDoc } = firestoreApi;
+                await setDoc(doc(db, "meta", "sections_config"), {
+                    items: sections,
+                    updatedAt: Date.now()
+                });
+                cloudConnected = true;
+            } catch (err) {
+                console.error("Firestore sections save error:", err);
+                cloudConnected = false;
+            }
+            setBannerState();
+        }
+
+        async function saveRecordToCloud(storageKey, recordObj) {
+            persistRecordsLocal(storageKey);
+            if (!firestoreApi || !navigator.onLine) {
+                cloudConnected = false;
+                setBannerState();
+                return;
+            }
+            const docId = String(recordObj.id);
+            try {
+                const { db, doc, setDoc } = firestoreApi;
+                await setDoc(doc(db, storageKey, docId), recordObj);
+                cloudConnected = true;
+            } catch (err) {
+                console.error("Firestore record save error:", err);
+                cloudConnected = false;
+            }
+            setBannerState();
+        }
+
+        async function deleteRecordFromCloud(storageKey, recordId) {
+            if (!firestoreApi || !navigator.onLine) {
+                cloudConnected = false;
+                setBannerState();
+                return;
+            }
+            try {
+                const { db, doc, deleteDoc } = firestoreApi;
+                await deleteDoc(doc(db, storageKey, String(recordId)));
+                cloudConnected = true;
+            } catch (err) {
+                console.error("Firestore record delete error:", err);
+                cloudConnected = false;
+            }
+            setBannerState();
+        }
+
+        async function clearCollectionInCloud(storageKey) {
+            if (!firestoreApi || !navigator.onLine) {
+                cloudConnected = false;
+                setBannerState();
+                return;
+            }
+            try {
+                const { db, collection, getDocs, writeBatch } = firestoreApi;
+                const snap = await getDocs(collection(db, storageKey));
+                const batch = writeBatch(db);
+                snap.docs.forEach((d) => batch.delete(d.ref));
+                await batch.commit();
+                cloudConnected = true;
+            } catch (err) {
+                console.error("Firestore clear error:", err);
+                cloudConnected = false;
+            }
+            setBannerState();
+        }
+
+        async function saveConsultToCloud(consultObj) {
+            persistConsultationsLocal();
+            if (!firestoreApi || !navigator.onLine) {
+cloudConnected = false;
+                setBannerState();
+                return;
+            }
+            try {
+                const { db, doc, setDoc } = firestoreApi;
+                await setDoc(doc(db, CONSULTS_STORAGE_KEY, String(consultObj.id)), consultObj);
+                cloudConnected = true;
+            } catch (err) {
+                console.error("Firestore consult save error:", err);
+                cloudConnected = false;
+            }
+            setBannerState();
+        }
+
+        async function deleteConsultFromCloud(consultId) {
+            persistConsultationsLocal();
+            if (!firestoreApi || !navigator.onLine) {
+                cloudConnected = false;
+                setBannerState();
+                return;
+            }
+            try {
+                const { db, doc, deleteDoc } = firestoreApi;
+                await deleteDoc(doc(db, CONSULTS_STORAGE_KEY, String(consultId)));
+                cloudConnected = true;
+            } catch (err) {
+                console.error("Firestore consult delete error:", err);
+                cloudConnected = false;
+            }
+            setBannerState();
         }
 
         async function initState() {
             const loadedSecs = safeReadJSON(SECTIONS_STORAGE_KEY, cloneSections(DEFAULT_SECTIONS));
             sections = Array.isArray(loadedSecs) && loadedSecs.length > 0 ? loadedSecs : cloneSections(DEFAULT_SECTIONS);
 
-            try {
-                await apiRequest("/health");
-                backendConnected = true;
-            } catch {
-                backendConnected = false;
+            if (firestoreApi && navigator.onLine) {
+                try {
+                    const { db, collection, getDocs } = firestoreApi;
+                    const metaSnap = await getDocs(collection(db, "meta"));
+                    const secDoc = metaSnap.docs.find((d) => d.id === "sections_config");
+                    if (secDoc && Array.isArray(secDoc.data().items) && secDoc.data().items.length > 0) {
+                        sections = secDoc.data().items;
+                        persistSectionsLocal();
+                    }
+                    cloudConnected = true;
+                } catch (err) {
+                    console.error("Firestore meta read error:", err);
+                    cloudConnected = false;
+                }
+            } else {
+                cloudConnected = false;
             }
 
             if (!sections.some((s) => s.id === activeTab)) {
@@ -1116,32 +1463,41 @@
             for (const sec of sections) {
                 const localList = safeReadJSON(sec.storageKey, []);
                 recordsBySection[sec.storageKey] = Array.isArray(localList) ? localList : [];
-
-                const routeName = getApiRouteForSection(sec);
-                if (routeName && backendConnected) {
+                if (firestoreApi && navigator.onLine && cloudConnected) {
                     try {
-                        const cloudList = await apiRequest(`/${routeName}`);
-                        if (Array.isArray(cloudList)) {
+                        const { db, collection, getDocs } = firestoreApi;
+                        const colSnap = await getDocs(collection(db, sec.storageKey));
+                        if (!colSnap.empty) {
+                            const cloudList = colSnap.docs.map((d) => {
+                                const data = d.data();
+                                return { ...data, id: data.id ?? d.id };
+                            });
                             recordsBySection[sec.storageKey] = cloudList;
                             persistRecordsLocal(sec.storageKey);
                         }
                     } catch (err) {
-                        console.error(`Backend read error (${routeName}):`, err);
+                        console.error(`Firestore read error (${sec.storageKey}):`, err);
+                        cloudConnected = false;
                     }
                 }
             }
 
             const savedConsults = safeReadJSON(CONSULTS_STORAGE_KEY, []);
             consultations = Array.isArray(savedConsults) ? savedConsults : [];
-            if (backendConnected) {
+            if (firestoreApi && navigator.onLine && cloudConnected) {
                 try {
-                    const cloudConsults = await apiRequest("/consultations");
-                    if (Array.isArray(cloudConsults)) {
-                        consultations = cloudConsults.sort((a, b) => Number(b.id ?? 0) - Number(a.id ?? 0));
+const { db, collection, getDocs } = firestoreApi;
+                    const cSnap = await getDocs(collection(db, CONSULTS_STORAGE_KEY));
+                    if (!cSnap.empty) {
+                        consultations = cSnap.docs.map((d) => {
+                            const data = d.data();
+                            return { ...data, id: data.id ?? d.id };
+                        }).sort((a, b) => Number(b.id) - Number(a.id));
                         persistConsultationsLocal();
                     }
                 } catch (err) {
-                    console.error("Backend consults read error:", err);
+                    console.error("Firestore consults read error:", err);
+                    cloudConnected = false;
                 }
             }
 
@@ -1170,15 +1526,79 @@
             return `${found.number ? found.number + " - " : ""}${found.title || "قضية"}`;
         }
 
+        function renderAlertsStrip() {
+            const strip = document.getElementById("alertsStrip");
+            strip.innerHTML = "";
+            const casesList = getCasesList();
+            const apptsList = recordsBySection["legal_nx_appointments"] || [];
+            const invoicesList = recordsBySection["legal_nx_invoices"] || [];
+            const today = new Date().toISOString().slice(0, 10);
+
+            const alerts = [];
+
+            casesList.forEach((c) => {
+                if (c.nextSessionDate && c.nextSessionDate >= today) {
+                    alerts.push({
+                        urgent: c.nextSessionDate === today,
+                        title: `جلسة قضية: ${c.title || c.number}`,
+                        meta: `الموكل: ${c.client || "-"} | التاريخ: ${c.nextSessionDate}`
+                    });
+                }
+            });
+
+            apptsList.slice(0, 3).forEach((a) => {
+                alerts.push({
+                    urgent: a.date === today,
+                    title: `موعد: ${a.title}`,
+                    meta: `الموكل: ${a.client || "-"} | ${a.date || ""} ${a.time || ""}`
+                });
+            });
+
+            const unpaid = invoicesList.filter((i) => i.status === "غير مدفوعة");
+            if (unpaid.length > 0) {
+                const totalUnpaid = unpaid.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+                alerts.push({
+                    urgent: true,
+                    title: `فواتير غير مدفوعة (${unpaid.length})`,
+                    meta: `إجمالي المستحقات المعلقة: ${totalUnpaid}`
+                });
+            }
+
+            if (alerts.length === 0) {
+                const info = document.createElement("div");
+                info.className = "alert-card";
+                info.innerHTML = `<div><div class="alert-title">لا توجد تنبيهات عاجلة اليوم</div><div class="alert-meta">يمكنك إضافة موعد جلسة أو متابعة القضايا والفواتير بسهولة.</div></div>`;
+                strip.appendChild(info);
+                return;
+            }
+
+            alerts.slice(0, 4).forEach((al) => {
+                const card = document.createElement("div");
+card.className = "alert-card" + (al.urgent ? " urgent" : "");
+                card.innerHTML = `
+                    <div>
+                        <div class="alert-title">${al.title}</div>
+                        <div class="alert-meta">${al.meta}</div>
+                    </div>
+                    <span class="status-tag ${al.urgent ? "danger" : "warn"}">${al.urgent ? "عاجل" : "متابعة"}</span>
+                `;
+                strip.appendChild(card);
+            });
+        }
+
         function renderStatsDashboard() {
             const dash = document.getElementById("statsDashboard");
             const casesList = getCasesList();
             const clientsList = recordsBySection["legal_nx_clients"] || [];
             const appointmentsList = recordsBySection["legal_nx_appointments"] || [];
             const invoicesList = recordsBySection["legal_nx_invoices"] || [];
-             const activeCases = casesList.filter((c) => c.status === "جارية").length;
+
+            const activeCases = casesList.filter((c) => c.status === "جارية").length;
             const linkedCases = casesList.filter((c) => Boolean(c.relatedCaseId)).length;
             const totalInvoicesAmount = invoicesList.reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
+            const paidAmount = invoicesList
+                .filter((inv) => inv.status === "مدفوعة")
+                .reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
 
             const cards = [
                 {
@@ -1208,7 +1628,7 @@
                 {
                     label: "إجمالي الفواتير",
                     value: String(totalInvoicesAmount),
-                    sub: `عدد الفواتير: ${invoicesList.length}`,
+                    sub: `المحصّل: ${paidAmount} | عدد الفواتير: ${invoicesList.length}`,
                     gold: false
                 }
             ];
@@ -1237,17 +1657,51 @@
             });
         }
 
+        function renderStatusFilters(sec, allRecs) {
+            const row = document.getElementById("statusFilterRow");
+            const hasStatusCol = sec.columns.some((c) => c.key === "status");
+            if (!hasStatusCol || allRecs.length === 0) {
+                row.classList.add("hidden");
+                row.innerHTML = "";
+                return;
+            }
+
+            const statuses = ["الكل", ...new Set(allRecs.map((r) => r.status).filter(Boolean))];
+            if (!statuses.includes(activeStatusFilter)) {
+                activeStatusFilter = "الكل";
+            }
+            row.classList.remove("hidden");
+            row.innerHTML = "";
+            statuses.forEach((st) => {
+                const chip = document.createElement("button");
+                chip.type = "button";
+                chip.className = "filter-chip" + (activeStatusFilter === st ? " active" : "");
+                chip.textContent = st;
+                chip.addEventListener("click", () => {
+                    activeStatusFilter = st;
+                    renderAll();
+                });
+                row.appendChild(chip);
+            });
+        }
+
         function renderAll() {
             renderStatsDashboard();
+            renderAlertsStrip();
+            setBannerState();
 
             const sec = getCurrentSection();
             const allRecs = recordsBySection[sec.storageKey] || [];
-            const filtered = !searchQuery.trim()
-                ? allRecs
-                : allRecs.filter((item) => {
-                    const enriched = { ...item, __linkedCaseText: getCaseLabelById(item.relatedCaseId) };
-                    return Object.values(enriched).some((v) => String(v ?? "").toLowerCase().includes(searchQuery.toLowerCase()));
-                });
+            renderStatusFilters(sec, allRecs);
+
+            const filtered = allRecs.filter((item) => {
+                if (activeStatusFilter !== "الكل" && item.status !== activeStatusFilter) {
+                    return false;
+                }
+                if (!searchQuery.trim()) return true;
+                const enriched = { ...item, __linkedCaseText: getCaseLabelById(item.relatedCaseId) };
+                return Object.values(enriched).some((v) => String(v ?? "").toLowerCase().includes(searchQuery.toLowerCase()));
+            });
 
             const navEl = document.getElementById("sidebarNav");
             navEl.innerHTML = "";
@@ -1267,6 +1721,7 @@
                 btn.appendChild(countSpan);
                 btn.addEventListener("click", () => {
                     activeTab = s.id;
+                    activeStatusFilter = "الكل";
                     editingId = null;
                     searchQuery = "";
                     document.getElementById("searchInput").value = "";
@@ -1275,11 +1730,14 @@
                 });
                 navEl.appendChild(btn);
             });
-           document.getElementById("currentSectionTitle").textContent = sec.title;
+
+            document.getElementById("currentSectionTitle").textContent = sec.title;
             document.getElementById("tableSectionHeading").textContent = sec.title;
             document.getElementById("recordsCountBadge").textContent = String(allRecs.length);
-            document.getElementById("clearRecordsBtn").classList.toggle("hidden", allRecs.length === 0);
-            document.getElementById("deleteSectionBtn").classList.toggle("hidden", sections.length <= 1);
+            document.getElementById("clearRecordsBtn").classList.toggle("hidden", allRecs.length === 0 || !canDeleteRecord());
+            document.getElementById("deleteSectionBtn").classList.toggle("hidden", sections.length <= 1 || !canManageSections());
+            document.getElementById("addSectionBtn").classList.toggle("hidden", !canManageSections());
+            document.getElementById("renameSectionBtn").classList.toggle("hidden", !canManageSections());
 
             const formPanel = document.getElementById("dynamicFormPanel");
             formPanel.innerHTML = "";
@@ -1291,7 +1749,7 @@
                 const val = formValues[field.key] ?? "";
                 if (sec.id === "cases" && field.key === "client") {
                     const select = document.createElement("select");
-                    select.className = "form-input";
+ select.className = "form-input";
                     const optDefault = document.createElement("option");
                     optDefault.value = "";
                     optDefault.textContent = "اختر الموكل (المدعي)...";
@@ -1338,7 +1796,7 @@
                             }
                             if (!formValues.defendant && parentCase.defendant) {
                                 formValues.defendant = parentCase.defendant;
-                 }
+                            }
                             renderAll();
                         }
                     });
@@ -1357,7 +1815,7 @@
                         opt.textContent = labelText;
                         if (labelText === val) opt.selected = true;
                         select.appendChild(opt);
-                    });
+ });
                     select.addEventListener("change", (e) => {
                         formValues[field.key] = e.target.value;
                     });
@@ -1381,6 +1839,7 @@
                     input.type = field.type || "text";
                     input.className = "form-input";
                     input.placeholder = field.label;
+                    input.title = field.label;
                     input.value = val;
                     if (sec.id === "cases" && field.key === "lawyer" && lawyersList.length > 0) {
                         input.setAttribute("list", "lawyersSuggestions");
@@ -1390,7 +1849,7 @@
                             dl.id = "lawyersSuggestions";
                             document.body.appendChild(dl);
                         }
-                        dl.innerHTML = lawyersList.map((l) => `<option value="${l.name}"></option>`).join("");
+                        dl.innerHTML = lawyersList.map((l) => `<option value="${escapeAttr(l.name)}"></option>`).join("");
                     }
                     input.addEventListener("input", (e) => {
                         formValues[field.key] = e.target.value;
@@ -1421,7 +1880,8 @@
             btnsWrap.appendChild(saveBtn);
             btnsWrap.appendChild(resetBtn);
             formPanel.appendChild(btnsWrap);
-           const thead = document.getElementById("tableHead");
+
+            const thead = document.getElementById("tableHead");
             thead.innerHTML = "";
             const headTr = document.createElement("tr");
             sec.columns.forEach((col) => {
@@ -1438,7 +1898,7 @@
             tbody.innerHTML = "";
             if (filtered.length === 0) {
                 const emptyTr = document.createElement("tr");
-                const emptyTd = document.createElement("td");
+ const emptyTd = document.createElement("td");
                 emptyTd.colSpan = sec.columns.length + 1;
                 emptyTd.className = "empty-cell";
                 emptyTd.textContent = sec.emptyText || "لا توجد سجلات.";
@@ -1461,6 +1921,9 @@
                         if (col.badge) {
                             const span = document.createElement("span");
                             span.className = "status-tag";
+                            if (cellVal === "مؤجلة" || cellVal === "غير مدفوعة") {
+                                span.classList.add(cellVal === "غير مدفوعة" ? "danger" : "warn");
+                            }
                             span.textContent = cellVal;
                             td.appendChild(span);
                         } else if (col.relation && cellVal !== "-") {
@@ -1503,17 +1966,20 @@
                         renderAll();
                         window.scrollTo({ top: 0, behavior: "smooth" });
                     });
-            const delBtn = document.createElement("button");
-                    delBtn.type = "button";
-                    delBtn.className = "btn-act btn-del";
-                    delBtn.textContent = "حذف";
-                    delBtn.addEventListener("click", () => {
-                        deleteConfirm = { type: "single", id: item.id };
-                        document.getElementById("deleteModal").classList.remove("hidden");
-                    });
-
                     group.appendChild(editBtn);
-                    group.appendChild(delBtn);
+
+                    if (canDeleteRecord()) {
+                        const delBtn = document.createElement("button");
+                        delBtn.type = "button";
+                        delBtn.className = "btn-act btn-del";
+                        delBtn.textContent = "حذف";
+ delBtn.addEventListener("click", () => {
+                            deleteConfirm = { type: "single", id: item.id };
+                            document.getElementById("deleteModal").classList.remove("hidden");
+                        });
+                        group.appendChild(delBtn);
+                    }
+
                     actTd.appendChild(group);
                     tr.appendChild(actTd);
                     tbody.appendChild(tr);
@@ -1531,53 +1997,39 @@
                     return;
                 }
             }
-            const payload = {};
+            const newItem = {
+                id: editingId ?? (Date.now() + Math.floor(Math.random() * 1000)),
+                updatedBy: `${currentActor.userName} (${currentActor.role})`
+            };
             sec.fields.forEach((f) => {
-                payload[f.key] = String(formValues[f.key] || "").trim();
+                newItem[f.key] = String(formValues[f.key] || "").trim();
             });
-            if (sec.id === "cases" && !payload.lawyer && payload.client) {
-                payload.lawyer = getLinkedLawyerForClient(payload.client);
+            if (sec.id === "cases" && !newItem.lawyer && newItem.client) {
+                newItem.lawyer = getLinkedLawyerForClient(newItem.client);
             }
-
-            const routeName = getApiRouteForSection(sec);
             const list = recordsBySection[sec.storageKey] || [];
-
-            if (routeName && backendConnected) {
-                try {
-                    if (editingId) {
-                        const updatedItem = await apiRequest(`/${routeName}/${editingId}`, {
-                            method: "PUT",
-                            body: JSON.stringify(payload)
-                        });
-                        recordsBySection[sec.storageKey] = list.map((item) =>
-                            String(item.id) === String(editingId) ? updatedItem : item
-                        );
-                    } else {
-                        const createdItem = await apiRequest(`/${routeName}`, {
-                            method: "POST",
-                            body: JSON.stringify(payload)
-                        });
-                        recordsBySection[sec.storageKey] = [...list, createdItem];
-                    }
-                    persistRecordsLocal(sec.storageKey);
-                    editingId = null;
-                    formValues = createInitialFormState(sec);
-                    renderAll();
-                    return;
-                } catch (err) {
-                    alert(err.message);
-                    return;
-                }
-            }
-
-            const localItem = { id: editingId ?? (Date.now() + Math.floor(Math.random() * 1000)), ...payload };
             recordsBySection[sec.storageKey] = editingId
-                ? list.map((item) => (String(item.id) === String(editingId) ? localItem : item))
-                : [...list, localItem];
-            persistRecordsLocal(sec.storageKey);
+                ? list.map((item) => (String(item.id) === String(editingId) ? newItem : item))
+                : [...list, newItem];
+
+            await saveRecordToCloud(sec.storageKey, newItem);
             editingId = null;
             formValues = createInitialFormState(sec);
             renderAll();
+        }
+
+        function openMemoDraftModal(consult) {
+            const draft =
+`مذكرة استشارة قانونية أولية
+التصنيف: ${consult.category}
+الوقائع الملخصة: ${consult.text}
+المرجع والأنظمة ذات الصلة: ${consult.articles}
+المستندات والمرفقات المطلوبة: ${consult.docs}
+التوصية الأولية: دراسة المستندات المرفقة وتحديد المسار النظامي الأنسب للموكل.`;
+
+            document.getElementById("memoModalTitle").textContent = `مسودة مذكرة - ${consult.category}`;
+            document.getElementById("memoModalBody").textContent = draft;
+            document.getElementById("memoModal").classList.remove("hidden");
         }
 
         function renderConsultations() {
@@ -1595,7 +2047,8 @@
                 const textEl = document.createElement("div");
                 textEl.style.marginBottom = "4px";
                 textEl.textContent = c.text;
-               const metaEl = document.createElement("div");
+
+                const metaEl = document.createElement("div");
                 metaEl.style.color = "#475569";
                 metaEl.textContent = `المواد: ${c.articles} | المستندات: ${c.docs}`;
 
@@ -1603,47 +2056,49 @@
                 info.appendChild(textEl);
                 info.appendChild(metaEl);
 
+                const actions = document.createElement("div");
+                actions.className = "consult-actions";
+
                 const convertBtn = document.createElement("button");
                 convertBtn.type = "button";
                 convertBtn.className = "btn-convert";
                 convertBtn.textContent = "تحويل إلى قضية";
-                convertBtn.addEventListener("click", async () => {
+ convertBtn.addEventListener("click", async () => {
                     const casesList = getCasesList();
-                    const casePayload = {
+                    const newCase = {
+                        id: Date.now(),
                         number: "Q-" + String(casesList.length + 1).padStart(4, "0"),
                         title: `[${c.category}] ${c.text.slice(0, 40)}`,
                         relatedCaseId: "",
                         client: "",
                         lawyer: "",
                         defendant: "",
+                        nextSessionDate: "",
                         status: "جارية"
                     };
+                    recordsBySection["legal_nx_cases"] = [newCase, ...casesList];
+                    await saveRecordToCloud("legal_nx_cases", newCase);
 
-                    try {
-                        if (backendConnected) {
-                            const createdCase = await apiRequest("/cases", {
-                                method: "POST",
-                                body: JSON.stringify(casePayload)
-                            });
-                            recordsBySection["legal_nx_cases"] = [createdCase, ...casesList];
-                            await apiRequest(`/consultations/${c.id}`, { method: "DELETE" });
-                        } else {
-                            recordsBySection["legal_nx_cases"] = [{ id: Date.now(), ...casePayload }, ...casesList];
-                        }
-                        persistRecordsLocal("legal_nx_cases");
-                        consultations = consultations.filter((item) => String(item.id) !== String(c.id));
-                        persistConsultationsLocal();
-                        activeTab = "cases";
-                        editingId = null;
-                        formValues = createInitialFormState(getCurrentSection());
-                        renderAll();
-                    } catch (err) {
-                        alert(err.message);
-                    }
+                    consultations = consultations.filter((item) => String(item.id) !== String(c.id));
+                    await deleteConsultFromCloud(c.id);
+
+                    activeTab = "cases";
+                    editingId = null;
+                    formValues = createInitialFormState(getCurrentSection());
+                    renderAll();
                 });
 
+                const memoBtn = document.createElement("button");
+                memoBtn.type = "button";
+                memoBtn.className = "btn-memo";
+                memoBtn.textContent = "صياغة مذكرة";
+                memoBtn.addEventListener("click", () => openMemoDraftModal(c));
+
+                actions.appendChild(convertBtn);
+                actions.appendChild(memoBtn);
+
                 row.appendChild(info);
-                row.appendChild(convertBtn);
+                row.appendChild(actions);
                 container.appendChild(row);
             });
         }
@@ -1684,7 +2139,7 @@
             drawFinder(cells - 7, 0);
 
             for (let r = 0; r < cells; r++) {
-                      for (let c = 0; c < cells; c++) {
+                for (let c = 0; c < cells; c++) {
                     const inTopLeft = r < 8 && c < 8;
                     const inTopRight = r < 8 && c >= cells - 8;
                     const inBottomLeft = r >= cells - 8 && c < 8;
@@ -1698,10 +2153,9 @@
                 }
             }
         }
-
-        function openQrModal(item) {
+ function openQrModal(item) {
             const summary = Object.entries(item)
-                .filter(([k]) => !["id", "createdBy", "createdByRole", "createdAt", "updatedAt", "updatedBy"].includes(k))
+                .filter(([k]) => !["id", "updatedBy"].includes(k))
                 .map(([k, v]) => `${k}: ${v}`)
                 .join(" | ");
             document.getElementById("qrModalTitle").textContent = "فاتورة: " + (item.number || "");
@@ -1711,12 +2165,39 @@
             document.getElementById("qrModal").classList.remove("hidden");
         }
 
+        document.querySelectorAll(".btn-quick-role").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const [role, user, pass] = String(btn.dataset.preset || "").split("|");
+                document.getElementById("roleSelect").value = role;
+                document.getElementById("usernameInput").value = user;
+                document.getElementById("passwordInput").value = pass;
+                document.getElementById("loginError").classList.add("hidden");
+            });
+        });
+
+        document.getElementById("roleSelect").addEventListener("change", (e) => {
+            const role = e.target.value;
+            const userEl = document.getElementById("usernameInput");
+            const passEl = document.getElementById("passwordInput");
+            if (role === "مدير" && ACCOUNTS[userEl.value]?.defaultRole !== "مدير") {
+                userEl.value = "admin";
+                passEl.value = "Admin@12345";
+            } else if (role === "محامي") {
+                userEl.value = "lawyer";
+                passEl.value = "Lawyer@12345";
+            } else if (role === "سكرتير") {
+                userEl.value = "secretary";
+                passEl.value = "Sec@12345";
+            }
+        });
+
         document.getElementById("loginForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const u = document.getElementById("usernameInput").value.trim();
             const p = document.getElementById("passwordInput").value;
             const role = document.getElementById("roleSelect").value;
-            if (u === VALID_USER && p === VALID_PASS) {
+            const matchedAcc = ACCOUNTS[u];
+            if (matchedAcc && matchedAcc.pass === p && matchedAcc.defaultRole === role) {
                 currentActor = { role, userName: u };
                 document.getElementById("loginError").classList.add("hidden");
                 document.getElementById("loginView").classList.add("hidden");
@@ -1759,38 +2240,30 @@
                     docs = "وثيقة الزواج، إثبات الدخل";
                 } else if (/راتب|أجر|فصل|عمل|إجازة/.test(text)) {
                     category = "قضية عمالية";
-                   articles = "قانون العمل وحماية الأجور";
+                    articles = "قانون العمل وحماية الأجور";
                     docs = "عقد العمل، كشوف الرواتب";
                 } else if (/سرقة|اعتداء|تهديد|احتيال/.test(text)) {
                     category = "قضية جزائية";
                     articles = "قانون العقوبات";
                     docs = "تقرير طبي، محضر ضبط";
+                } else if (/شركة|تجاري|شراكة|كمبيالة|شيك/.test(text)) {
+                    category = "قضية تجارية";
+                    articles = "النظام التجاري والشركات";
+                    docs = "السجل التجاري، العقود والفواتير";
                 }
 
-                const consultPayload = { text, category, articles, docs };
-                try {
-                    if (backendConnected) {
-                        const created = await apiRequest("/consultations", {
-                            method: "POST",
-                            body: JSON.stringify(consultPayload)
-                        });
-                        consultations = [created, ...consultations];
-                    } else {
-                        consultations = [{ id: Date.now(), ...consultPayload }, ...consultations];
-                    }
-                    persistConsultationsLocal();
-                    document.getElementById("consultTextarea").value = "";
-                } catch (err) {
-                    alert(err.message);
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = "تحليل وحفظ الاستشارة";
-                    renderConsultations();
-                }
+                const consultObj = { id: Date.now(), text, category, articles, docs };
+                consultations = [consultObj, ...consultations];
+                await saveConsultToCloud(consultObj);
+                document.getElementById("consultTextarea").value = "";
+                btn.disabled = false;
+                btn.textContent = "تحليل وحفظ الاستشارة";
+                renderConsultations();
             }, 400);
         });
 
-        document.getElementById("addSectionBtn").addEventListener("click", () => {
+        document.getElementById("addSectionBtn").addEventListener("click", async () => {
+            if (!canManageSections()) return;
             const title = (window.prompt("أدخلي اسم القسم الجديد:") || "").trim();
             if (!title) return;
             const rawFields = window.prompt("أدخلي أسماء الحقول مفصولة بفاصلة:", "العنوان, التفاصيل, الحالة");
@@ -1802,28 +2275,31 @@
             sections.push(newSec);
             recordsBySection[newSec.storageKey] = [];
             persistRecordsLocal(newSec.storageKey);
-            persistSectionsLocal();
+            await saveSectionsToCloud();
             activeTab = id;
             editingId = null;
             formValues = createInitialFormState(newSec);
             renderAll();
         });
 
-        document.getElementById("renameSectionBtn").addEventListener("click", () => {
+        document.getElementById("renameSectionBtn").addEventListener("click", async () => {
+            if (!canManageSections()) return;
             const sec = getCurrentSection();
             const nextName = (window.prompt("أدخلي الاسم الجديد للقسم:", sec.title) || "").trim();
             if (!nextName) return;
             sec.title = nextName;
-            persistSectionsLocal();
+            await saveSectionsToCloud();
             renderAll();
         });
 
         document.getElementById("clearRecordsBtn").addEventListener("click", () => {
+            if (!canDeleteRecord()) return;
             deleteConfirm = { type: "clear", id: null };
             document.getElementById("deleteModal").classList.remove("hidden");
         });
 
         document.getElementById("deleteSectionBtn").addEventListener("click", () => {
+            if (!canManageSections()) return;
             const sec = getCurrentSection();
             deleteConfirm = { type: "section", id: sec.id };
             document.getElementById("deleteModal").classList.remove("hidden");
@@ -1833,47 +2309,32 @@
             deleteConfirm = { type: null, id: null };
             document.getElementById("deleteModal").classList.add("hidden");
         });
-
-        document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+ document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
             const sec = getCurrentSection();
-            const routeName = getApiRouteForSection(sec);
-              try {
-                if (deleteConfirm.type === "single") {
-                    if (routeName && backendConnected) {
-                        await apiRequest(`/${routeName}/${deleteConfirm.id}`, { method: "DELETE" });
-                    }
-                    recordsBySection[sec.storageKey] = (recordsBySection[sec.storageKey] || []).filter(
-                        (i) => String(i.id) !== String(deleteConfirm.id)
-                    );
-                    persistRecordsLocal(sec.storageKey);
-                    if (String(editingId) === String(deleteConfirm.id)) {
-                        editingId = null;
-                        formValues = createInitialFormState(sec);
-                    }
-                } else if (deleteConfirm.type === "clear") {
-                    const currentList = recordsBySection[sec.storageKey] || [];
-                    if (routeName && backendConnected) {
-                        for (const row of currentList) {
-                            await apiRequest(`/${routeName}/${row.id}`, { method: "DELETE" });
-                        }
-                    }
-                    recordsBySection[sec.storageKey] = [];
-                    persistRecordsLocal(sec.storageKey);
+            if (deleteConfirm.type === "single") {
+                recordsBySection[sec.storageKey] = (recordsBySection[sec.storageKey] || []).filter((i) => String(i.id) !== String(deleteConfirm.id));
+                persistRecordsLocal(sec.storageKey);
+                await deleteRecordFromCloud(sec.storageKey, deleteConfirm.id);
+                if (String(editingId) === String(deleteConfirm.id)) {
                     editingId = null;
                     formValues = createInitialFormState(sec);
-                } else if (deleteConfirm.type === "section") {
-                    try { localStorage.removeItem(sec.storageKey); } catch {}
-                    delete recordsBySection[sec.storageKey];
-                    sections = sections.filter((s) => s.id !== sec.id);
-                    persistSectionsLocal();
-                    activeTab = sections[0].id;
-                    editingId = null;
-                    formValues = createInitialFormState(sections[0]);
                 }
-            } catch (err) {
-                alert(err.message);
+            } else if (deleteConfirm.type === "clear") {
+                recordsBySection[sec.storageKey] = [];
+                persistRecordsLocal(sec.storageKey);
+                await clearCollectionInCloud(sec.storageKey);
+                editingId = null;
+                formValues = createInitialFormState(sec);
+            } else if (deleteConfirm.type === "section") {
+                try { localStorage.removeItem(sec.storageKey); } catch {}
+                await clearCollectionInCloud(sec.storageKey);
+                delete recordsBySection[sec.storageKey];
+                sections = sections.filter((s) => s.id !== sec.id);
+                await saveSectionsToCloud();
+                activeTab = sections[0].id;
+                editingId = null;
+                formValues = createInitialFormState(sections[0]);
             }
-
             deleteConfirm = { type: null, id: null };
             document.getElementById("deleteModal").classList.add("hidden");
             renderAll();
@@ -1885,6 +2346,18 @@
 
         document.getElementById("closeQrBtn").addEventListener("click", () => {
             document.getElementById("qrModal").classList.add("hidden");
+        });
+
+        document.getElementById("copyMemoBtn").addEventListener("click", () => {
+            const txt = document.getElementById("memoModalBody").textContent || "";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(() => {});
+            }
+            alert("تم نسخ مسودة المذكرة.");
+        });
+
+        document.getElementById("closeMemoBtn").addEventListener("click", () => {
+            document.getElementById("memoModal").classList.add("hidden");
         });
 
         document.getElementById("exportBtn").addEventListener("click", () => {
@@ -1915,19 +2388,25 @@
                     const parsed = JSON.parse(String(reader.result || "{}"));
                     if (Array.isArray(parsed.sections) && parsed.sections.length > 0) {
                         sections = parsed.sections;
-                        persistSectionsLocal();
+                        await saveSectionsToCloud();
                     }
-                    if (parsed.recordsBySection && typeof parsed.recordsBySection === "object") {
+ if (parsed.recordsBySection && typeof parsed.recordsBySection === "object") {
                         for (const [k, list] of Object.entries(parsed.recordsBySection)) {
-             if (Array.isArray(list)) {
+                            if (Array.isArray(list)) {
                                 recordsBySection[k] = list;
                                 persistRecordsLocal(k);
+                                for (const item of list) {
+                                    await saveRecordToCloud(k, item);
+                                }
                             }
                         }
                     }
                     if (Array.isArray(parsed.consultations)) {
                         consultations = parsed.consultations;
                         persistConsultationsLocal();
+                        for (const c of consultations) {
+                            await saveConsultToCloud(c);
+                        }
                     }
                     renderAll();
                     alert("تم الاستيراد وحفظ البيانات بنجاح.");
