@@ -2191,23 +2191,41 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             }
         });
 
-        document.getElementById("loginForm").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const u = document.getElementById("usernameInput").value.trim();
-            const p = document.getElementById("passwordInput").value;
-            const role = document.getElementById("roleSelect").value;
-            const matchedAcc = ACCOUNTS[u];
-            if (matchedAcc && matchedAcc.pass === p && matchedAcc.defaultRole === role) {
-                currentActor = { role, userName: u };
-                document.getElementById("loginError").classList.add("hidden");
-                document.getElementById("loginView").classList.add("hidden");
-                document.getElementById("appView").classList.remove("hidden");
-                await initState();
-                renderAll();
-            } else {
-                document.getElementById("loginError").classList.remove("hidden");
-            }
+       document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const u = document.getElementById("usernameInput").value.trim();
+    const p = document.getElementById("passwordInput").value;
+    const role = document.getElementById("roleSelect").value;
+    const matchedAcc = ACCOUNTS[u];
+    
+    if (matchedAcc && matchedAcc.pass === p && matchedAcc.defaultRole === role) {
+        currentActor = { role, userName: u };
+        document.getElementById("loginError").classList.add("hidden");
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        
+        // 1. عرض الواجهة فوراً من الذاكرة المحلية (بدون انتظار)
+        const loadedSecs = safeReadJSON(SECTIONS_STORAGE_KEY, cloneSections(DEFAULT_SECTIONS));
+        sections = Array.isArray(loadedSecs) && loadedSecs.length > 0 ? loadedSecs : cloneSections(DEFAULT_SECTIONS);
+        recordsBySection = {};
+        for (const sec of sections) {
+            recordsBySection[sec.storageKey] = safeReadJSON(sec.storageKey, []);
+        }
+        consultations = safeReadJSON(CONSULTS_STORAGE_KEY, []);
+        formValues = createInitialFormState(getCurrentSection());
+        renderAll(); 
+        
+        // 2. جلب البيانات من السحابة في الخلفية (بدون تجميد الشاشة)
+        initState().then(() => {
+            renderAll(); // تحديث الشاشة بعد وصول بيانات السحابة
+        }).catch(err => {
+            console.warn("Cloud sync failed, running offline.");
         });
+        
+    } else {
+        document.getElementById("loginError").classList.remove("hidden");
+    }
+});
 
         document.getElementById("logoutBtn").addEventListener("click", () => {
             document.getElementById("appView").classList.add("hidden");
