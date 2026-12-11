@@ -135,8 +135,7 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
-        }
-.btn-quick-role {
+        }.btn-quick-role {
             border: 1px solid rgba(251, 191, 36, 0.3);
             background-color: rgba(251, 191, 36, 0.08);
             color: #f8fafc;
@@ -282,8 +281,7 @@
             display: flex;
             flex-direction: column;
             gap: 7px;
-        }
-.nav-btn {
+        }.nav-btn {
             width: 100%;
             border: none;
             background: transparent;
@@ -427,8 +425,7 @@
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 12px;
             margin-bottom: 20px;
-        }
-.alert-card {
+        }.alert-card {
             background-color: #ffffff;
             border-right: 4px solid var(--gold-2);
             border-top: 1px solid var(--border-color);
@@ -581,8 +578,7 @@
             font-size: 12px;
             color: #94a3b8;
             font-weight: 700;
-        }
-.banner-title {
+        }.banner-title {
             font-size: 20px;
             font-weight: 900;
         }
@@ -738,8 +734,7 @@
             width: 100%;
             border-collapse: collapse;
             text-align: right;
-        }
-.data-table th {
+        }.data-table th {
             background-color: var(--bg-subtle);
             border-bottom: 1px solid var(--border-color);
             padding: 12px;
@@ -889,8 +884,7 @@
             border-radius: 12px;
             border: 1px solid var(--border-color);
             background-color: #ffffff;
-        }
-@media (max-width: 900px) {
+        }@media (max-width: 900px) {
             .app-shell {
                 flex-direction: column;
             }
@@ -978,8 +972,7 @@
                     <div class="sidebar-actions">
                         <button id="addSectionBtn" type="button" class="btn-add-sec">+ إضافة قسم جديد</button>
                         <div class="backup-row">
-                            <button id="exportBtn" type="button" class="btn-backup">تصدير JSON</button>
-<button id="importBtn" type="button" class="btn-backup">استيراد JSON</button>
+                            <button id="exportBtn" type="button" class="btn-backup">تصدير JSON</button><button id="importBtn" type="button" class="btn-backup">استيراد JSON</button>
                             <input id="importFileInput" type="file" accept="application/json" class="hidden">
                         </div>
                     </div>
@@ -1058,7 +1051,7 @@
             </div>
         </div>
     </div>
-<div id="memoModal" class="modal-overlay hidden">
+     <div id="memoModal" class="modal-overlay hidden">
         <div class="modal-card">
             <h3 id="memoModalTitle" class="modal-title"></h3>
             <p id="memoModalBody" class="modal-text"></p>
@@ -1128,7 +1121,7 @@
                 ]
             },
             {
-id: "clients",
+                    id: "clients",
                 title: "الموكلون",
                 storageKey: "legal_nx_clients",
                 addButtonText: "حفظ الموكل",
@@ -1214,7 +1207,7 @@ id: "clients",
         function cloneSections(list) {
             return JSON.parse(JSON.stringify(list));
         }
-function createInitialFormState(sec) {
+            function createInitialFormState(sec) {
             const state = {};
             if (!sec) return state;
             sec.fields.forEach((f) => {
@@ -1245,27 +1238,29 @@ function createInitialFormState(sec) {
         let currentActor = { role: "مدير", userName: "admin" };
 
         let firestoreApi = null;
-        try {
-            const [{ initializeApp }, fs] = await Promise.all([
-                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
-                import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
-            ]);
-            const firebaseConfig = {
-                apiKey: "AIzaSyCiOWxhrwH0FE_r3TO-Kn79APTieyAGYB8",
-                authDomain: "almizan-fb8d5.firebaseapp.com",
-                projectId: "almizan-fb8d5",
-                storageBucket: "almizan-fb8d5.firebasestorage.app",
-                messagingSenderId: "893653135812",
-                appId: "1:893653135812:web:eb573dbc6c99506c3cf491",
-                measurementId: "G-6HQPGPV19E"
-            };
-            const app = initializeApp(firebaseConfig);
-            const db = fs.getFirestore(app);
-            firestoreApi = { db, ...fs };
-        } catch (err) {
-            console.warn("Firebase SDK unavailable, running local-first mode:", err);
-            firestoreApi = null;
-        }
+        const firebaseReady = (async () => {
+            try {
+                const [{ initializeApp }, fs] = await Promise.all([
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+                    import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+                ]);
+                const firebaseConfig = {
+                    apiKey: "AIzaSyCiOWxhrwH0FE_r3TO-Kn79APTieyAGYB8",
+                    authDomain: "almizan-fb8d5.firebaseapp.com",
+                    projectId: "almizan-fb8d5",
+                    storageBucket: "almizan-fb8d5.firebasestorage.app",
+                    messagingSenderId: "893653135812",
+                    appId: "1:893653135812:web:eb573dbc6c99506c3cf491",
+                    measurementId: "G-6HQPGPV19E"
+                };
+                const app = initializeApp(firebaseConfig);
+                const db = fs.getFirestore(app);
+                firestoreApi = { db, ...fs };
+            } catch (err) {
+                console.warn("Firebase SDK unavailable, running local-first mode:", err);
+                firestoreApi = null;
+            }
+        })();
 
         function canDeleteRecord() {
             return currentActor.role === "مدير" || currentActor.role === "محامي";
@@ -1286,6 +1281,10 @@ function createInitialFormState(sec) {
 
         function setBannerState() {
             const banner = document.getElementById("dbStatusBanner");
+            const actorEl = document.getElementById("actorDisplay");
+            const permEl = document.getElementById("rolePermissionsNote");
+            if (!banner) return;
+
             const upcomingCount = getUpcomingSessionsCount();
             const alertBadgeHtml = upcomingCount > 0
                 ? `<span class="urgent-pill">⏰ جلسات ومواعيد قادمة: ${upcomingCount}</span>`
@@ -1298,14 +1297,16 @@ function createInitialFormState(sec) {
                 banner.className = "status-banner status-online";
                 banner.innerHTML = `<span>☁️ متصل بقاعدة بيانات Cloud Firestore (almizan-fb8d5) | الدور: ${currentActor.role}</span>${alertBadgeHtml}`;
             }
-
-            document.getElementById("actorDisplay").textContent = `المستخدم: ${currentActor.userName} (${currentActor.role})`;
-const permText = currentActor.role === "مدير"
-                ? "الصلاحية: إدارة كاملة + الأقسام والحذف"
-                : currentActor.role === "محامي"
-                    ? "الصلاحية: إدارة القضايا والاستشارات والحذف"
-                    : "الصلاحية: إدخال وتحديث البيانات والمواعيد";
-            document.getElementById("rolePermissionsNote").textContent = permText;
+            if (actorEl) {
+                actorEl.textContent = `المستخدم: ${currentActor.userName} (${currentActor.role})`;
+            }
+            if (permEl) {
+                permEl.textContent = currentActor.role === "مدير"
+                    ? "الصلاحية: إدارة كاملة + الأقسام والحذف"
+                    : currentActor.role === "محامي"
+                        ? "الصلاحية: إدارة القضايا والاستشارات والحذف"
+                        : "الصلاحية: إدخال وتحديث البيانات والمواعيد";
+            }
         }
 
         function persistSectionsLocal() {
@@ -1322,6 +1323,7 @@ const permText = currentActor.role === "مدير"
 
         async function saveSectionsToCloud() {
             persistSectionsLocal();
+            await firebaseReady;
             if (!firestoreApi || !navigator.onLine) {
                 cloudConnected = false;
                 setBannerState();
@@ -1343,6 +1345,7 @@ const permText = currentActor.role === "مدير"
 
         async function saveRecordToCloud(storageKey, recordObj) {
             persistRecordsLocal(storageKey);
+            await firebaseReady;
             if (!firestoreApi || !navigator.onLine) {
                 cloudConnected = false;
                 setBannerState();
@@ -1361,6 +1364,7 @@ const permText = currentActor.role === "مدير"
         }
 
         async function deleteRecordFromCloud(storageKey, recordId) {
+            await firebaseReady;
             if (!firestoreApi || !navigator.onLine) {
                 cloudConnected = false;
                 setBannerState();
@@ -1378,6 +1382,7 @@ const permText = currentActor.role === "مدير"
         }
 
         async function clearCollectionInCloud(storageKey) {
+            await firebaseReady;
             if (!firestoreApi || !navigator.onLine) {
                 cloudConnected = false;
                 setBannerState();
@@ -1396,11 +1401,11 @@ const permText = currentActor.role === "مدير"
             }
             setBannerState();
         }
-
-        async function saveConsultToCloud(consultObj) {
+                  async function saveConsultToCloud(consultObj) {
             persistConsultationsLocal();
+            await firebaseReady;
             if (!firestoreApi || !navigator.onLine) {
-cloudConnected = false;
+                cloudConnected = false;
                 setBannerState();
                 return;
             }
@@ -1417,6 +1422,7 @@ cloudConnected = false;
 
         async function deleteConsultFromCloud(consultId) {
             persistConsultationsLocal();
+            await firebaseReady;
             if (!firestoreApi || !navigator.onLine) {
                 cloudConnected = false;
                 setBannerState();
@@ -1433,28 +1439,9 @@ cloudConnected = false;
             setBannerState();
         }
 
-        async function initState() {
+        function loadLocalStateFast() {
             const loadedSecs = safeReadJSON(SECTIONS_STORAGE_KEY, cloneSections(DEFAULT_SECTIONS));
             sections = Array.isArray(loadedSecs) && loadedSecs.length > 0 ? loadedSecs : cloneSections(DEFAULT_SECTIONS);
-
-            if (firestoreApi && navigator.onLine) {
-                try {
-                    const { db, collection, getDocs } = firestoreApi;
-                    const metaSnap = await getDocs(collection(db, "meta"));
-                    const secDoc = metaSnap.docs.find((d) => d.id === "sections_config");
-                    if (secDoc && Array.isArray(secDoc.data().items) && secDoc.data().items.length > 0) {
-                        sections = secDoc.data().items;
-                        persistSectionsLocal();
-                    }
-                    cloudConnected = true;
-                } catch (err) {
-                    console.error("Firestore meta read error:", err);
-                    cloudConnected = false;
-                }
-            } else {
-                cloudConnected = false;
-            }
-
             if (!sections.some((s) => s.id === activeTab)) {
                 activeTab = sections[0].id;
             }
@@ -1463,46 +1450,67 @@ cloudConnected = false;
             for (const sec of sections) {
                 const localList = safeReadJSON(sec.storageKey, []);
                 recordsBySection[sec.storageKey] = Array.isArray(localList) ? localList : [];
-                if (firestoreApi && navigator.onLine && cloudConnected) {
-                    try {
-                        const { db, collection, getDocs } = firestoreApi;
-                        const colSnap = await getDocs(collection(db, sec.storageKey));
-                        if (!colSnap.empty) {
-                            const cloudList = colSnap.docs.map((d) => {
-                                const data = d.data();
-                                return { ...data, id: data.id ?? d.id };
-                            });
-                            recordsBySection[sec.storageKey] = cloudList;
-                            persistRecordsLocal(sec.storageKey);
-                        }
-                    } catch (err) {
-                        console.error(`Firestore read error (${sec.storageKey}):`, err);
-                        cloudConnected = false;
-                    }
-                }
             }
 
             const savedConsults = safeReadJSON(CONSULTS_STORAGE_KEY, []);
             consultations = Array.isArray(savedConsults) ? savedConsults : [];
-            if (firestoreApi && navigator.onLine && cloudConnected) {
-                try {
-const { db, collection, getDocs } = firestoreApi;
-                    const cSnap = await getDocs(collection(db, CONSULTS_STORAGE_KEY));
-                    if (!cSnap.empty) {
-                        consultations = cSnap.docs.map((d) => {
-                            const data = d.data();
-                            return { ...data, id: data.id ?? d.id };
-                        }).sort((a, b) => Number(b.id) - Number(a.id));
-                        persistConsultationsLocal();
-                    }
-                } catch (err) {
-                    console.error("Firestore consults read error:", err);
-                    cloudConnected = false;
-                }
-            }
-
             formValues = createInitialFormState(getCurrentSection());
             setBannerState();
+        }
+
+        async function syncFromCloudBackground() {
+            try {
+                await firebaseReady;
+                if (!firestoreApi || !navigator.onLine) {
+                    cloudConnected = false;
+                    setBannerState();
+                    return;
+                }
+                const { db, collection, getDocs } = firestoreApi;
+                const metaSnap = await getDocs(collection(db, "meta"));
+                const secDoc = metaSnap.docs.find((d) => d.id === "sections_config");
+                if (secDoc && Array.isArray(secDoc.data().items) && secDoc.data().items.length > 0) {
+                    sections = secDoc.data().items;
+                    persistSectionsLocal();
+                }
+
+                if (!sections.some((s) => s.id === activeTab)) {
+                    activeTab = sections[0].id;
+                }
+
+                await Promise.all([
+                    ...sections.map(async (sec) => {
+                        if (!Array.isArray(recordsBySection[sec.storageKey])) {
+                            recordsBySection[sec.storageKey] = [];
+                        }
+                        const colSnap = await getDocs(collection(db, sec.storageKey));
+                        if (!colSnap.empty) {
+                            recordsBySection[sec.storageKey] = colSnap.docs.map((d) => {
+                                const data = d.data();
+                                return { ...data, id: data.id ?? d.id };
+                            });
+                    persistRecordsLocal(sec.storageKey);
+                        }
+                    }),
+                    (async () => {
+                        const cSnap = await getDocs(collection(db, CONSULTS_STORAGE_KEY));
+                        if (!cSnap.empty) {
+                            consultations = cSnap.docs.map((d) => {
+                                const data = d.data();
+                                return { ...data, id: data.id ?? d.id };
+                            }).sort((a, b) => Number(b.id) - Number(a.id));
+                            persistConsultationsLocal();
+                        }
+                    })()
+                ]);
+
+                cloudConnected = true;
+                renderAll();
+            } catch (err) {
+                console.warn("Firestore background sync error:", err);
+                cloudConnected = false;
+                setBannerState();
+            }
         }
 
         function getCurrentSection() {
@@ -1528,6 +1536,7 @@ const { db, collection, getDocs } = firestoreApi;
 
         function renderAlertsStrip() {
             const strip = document.getElementById("alertsStrip");
+            if (!strip) return;
             strip.innerHTML = "";
             const casesList = getCasesList();
             const apptsList = recordsBySection["legal_nx_appointments"] || [];
@@ -1571,10 +1580,9 @@ const { db, collection, getDocs } = firestoreApi;
                 strip.appendChild(info);
                 return;
             }
-
             alerts.slice(0, 4).forEach((al) => {
                 const card = document.createElement("div");
-card.className = "alert-card" + (al.urgent ? " urgent" : "");
+                card.className = "alert-card" + (al.urgent ? " urgent" : "");
                 card.innerHTML = `
                     <div>
                         <div class="alert-title">${al.title}</div>
@@ -1588,6 +1596,7 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
 
         function renderStatsDashboard() {
             const dash = document.getElementById("statsDashboard");
+            if (!dash) return;
             const casesList = getCasesList();
             const clientsList = recordsBySection["legal_nx_clients"] || [];
             const appointmentsList = recordsBySection["legal_nx_appointments"] || [];
@@ -1659,13 +1668,13 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
 
         function renderStatusFilters(sec, allRecs) {
             const row = document.getElementById("statusFilterRow");
+            if (!row) return;
             const hasStatusCol = sec.columns.some((c) => c.key === "status");
             if (!hasStatusCol || allRecs.length === 0) {
                 row.classList.add("hidden");
                 row.innerHTML = "";
                 return;
             }
-
             const statuses = ["الكل", ...new Set(allRecs.map((r) => r.status).filter(Boolean))];
             if (!statuses.includes(activeStatusFilter)) {
                 activeStatusFilter = "الكل";
@@ -1704,292 +1713,302 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             });
 
             const navEl = document.getElementById("sidebarNav");
-            navEl.innerHTML = "";
-            sections.forEach((s) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "nav-btn" + (s.id === sec.id ? " active" : "");
+            if (navEl) {
+                navEl.innerHTML = "";
+                sections.forEach((s) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "nav-btn" + (s.id === sec.id ? " active" : "");
 
-                const titleSpan = document.createElement("span");
-                titleSpan.textContent = s.title;
+                    const titleSpan = document.createElement("span");
+                    titleSpan.textContent = s.title;
 
-                const countSpan = document.createElement("span");
-                countSpan.className = "nav-count";
-                countSpan.textContent = String((recordsBySection[s.storageKey] || []).length);
+                    const countSpan = document.createElement("span");
+                    countSpan.className = "nav-count";
+                    countSpan.textContent = String((recordsBySection[s.storageKey] || []).length);
 
-                btn.appendChild(titleSpan);
-                btn.appendChild(countSpan);
-                btn.addEventListener("click", () => {
-                    activeTab = s.id;
-                    activeStatusFilter = "الكل";
-                    editingId = null;
-                    searchQuery = "";
-                    document.getElementById("searchInput").value = "";
-                    formValues = createInitialFormState(s);
-                    renderAll();
-                });
-                navEl.appendChild(btn);
-            });
-
-            document.getElementById("currentSectionTitle").textContent = sec.title;
-            document.getElementById("tableSectionHeading").textContent = sec.title;
-            document.getElementById("recordsCountBadge").textContent = String(allRecs.length);
-            document.getElementById("clearRecordsBtn").classList.toggle("hidden", allRecs.length === 0 || !canDeleteRecord());
-            document.getElementById("deleteSectionBtn").classList.toggle("hidden", sections.length <= 1 || !canManageSections());
-            document.getElementById("addSectionBtn").classList.toggle("hidden", !canManageSections());
-            document.getElementById("renameSectionBtn").classList.toggle("hidden", !canManageSections());
-
-            const formPanel = document.getElementById("dynamicFormPanel");
-            formPanel.innerHTML = "";
-            const clientsList = recordsBySection["legal_nx_clients"] || [];
-            const lawyersList = recordsBySection["legal_nx_lawyers"] || [];
-            const casesList = getCasesList();
-
-            sec.fields.forEach((field) => {
-                const val = formValues[field.key] ?? "";
-                if (sec.id === "cases" && field.key === "client") {
-                    const select = document.createElement("select");
- select.className = "form-input";
-                    const optDefault = document.createElement("option");
-                    optDefault.value = "";
-                    optDefault.textContent = "اختر الموكل (المدعي)...";
-                    select.appendChild(optDefault);
-                    clientsList.forEach((c) => {
-                        const opt = document.createElement("option");
-                        opt.value = c.name;
-                        opt.textContent = c.name;
-                        if (c.name === val) opt.selected = true;
-                        select.appendChild(opt);
-                    });
-                    select.addEventListener("change", (e) => {
-                        formValues[field.key] = e.target.value;
-                        formValues.lawyer = getLinkedLawyerForClient(e.target.value);
+                    btn.appendChild(titleSpan);
+                    btn.appendChild(countSpan);
+                    btn.addEventListener("click", () => {
+                        activeTab = s.id;
+                        activeStatusFilter = "الكل";
+                        editingId = null;
+                        searchQuery = "";
+                        const searchEl = document.getElementById("searchInput");
+                        if (searchEl) searchEl.value = "";
+                        formValues = createInitialFormState(s);
                         renderAll();
                     });
-                    formPanel.appendChild(select);
-                } else if (sec.id === "cases" && field.key === "relatedCaseId") {
-                    const select = document.createElement("select");
-                    select.className = "form-input";
-                    const optDefault = document.createElement("option");
-                    optDefault.value = "";
-                    optDefault.textContent = "ربط بقضية سابقة / مرتبطة...";
-                    select.appendChild(optDefault);
-                    casesList
-                        .filter((c) => String(c.id) !== String(editingId))
-                        .forEach((c) => {
+                    navEl.appendChild(btn);
+                });
+            }
+
+            const titleEl = document.getElementById("currentSectionTitle");
+            const headingEl = document.getElementById("tableSectionHeading");
+            const badgeEl = document.getElementById("recordsCountBadge");
+            if (titleEl) titleEl.textContent = sec.title;
+            if (headingEl) headingEl.textContent = sec.title;
+            if (badgeEl) badgeEl.textContent = String(allRecs.length);
+
+            document.getElementById("clearRecordsBtn")?.classList.toggle("hidden", allRecs.length === 0 || !canDeleteRecord());
+            document.getElementById("deleteSectionBtn")?.classList.toggle("hidden", sections.length <= 1 || !canManageSections());
+            document.getElementById("addSectionBtn")?.classList.toggle("hidden", !canManageSections());
+            document.getElementById("renameSectionBtn")?.classList.toggle("hidden", !canManageSections());
+              const formPanel = document.getElementById("dynamicFormPanel");
+            if (formPanel) {
+                formPanel.innerHTML = "";
+                const clientsList = recordsBySection["legal_nx_clients"] || [];
+                const lawyersList = recordsBySection["legal_nx_lawyers"] || [];
+                const casesList = getCasesList();
+
+                sec.fields.forEach((field) => {
+                    const val = formValues[field.key] ?? "";
+                    if (sec.id === "cases" && field.key === "client") {
+                        const select = document.createElement("select");
+                        select.className = "form-input";
+                        const optDefault = document.createElement("option");
+                        optDefault.value = "";
+                        optDefault.textContent = "اختر الموكل (المدعي)...";
+                        select.appendChild(optDefault);
+                        clientsList.forEach((c) => {
                             const opt = document.createElement("option");
-                            opt.value = String(c.id);
-                            opt.textContent = `${c.number ? c.number + " - " : ""}${c.title || "قضية"}`;
-                            if (String(c.id) === String(val)) opt.selected = true;
+                            opt.value = c.name;
+                            opt.textContent = c.name;
+                            if (c.name === val) opt.selected = true;
                             select.appendChild(opt);
                         });
-                    select.addEventListener("change", (e) => {
-                        const selectedId = e.target.value;
-                        formValues[field.key] = selectedId;
-                        const parentCase = casesList.find((c) => String(c.id) === String(selectedId));
-                        if (parentCase) {
-                            if (!formValues.client && parentCase.client) {
-                                formValues.client = parentCase.client;
-                            }
-                            if (!formValues.lawyer && parentCase.lawyer) {
-                                formValues.lawyer = parentCase.lawyer;
-                            }
-                            if (!formValues.defendant && parentCase.defendant) {
-                                formValues.defendant = parentCase.defendant;
-                            }
+                        select.addEventListener("change", (e) => {
+                            formValues[field.key] = e.target.value;
+                            formValues.lawyer = getLinkedLawyerForClient(e.target.value);
                             renderAll();
+                        });
+                        formPanel.appendChild(select);
+                    } else if (sec.id === "cases" && field.key === "relatedCaseId") {
+                        const select = document.createElement("select");
+                        select.className = "form-input";
+                        const optDefault = document.createElement("option");
+                        optDefault.value = "";
+                        optDefault.textContent = "ربط بقضية سابقة / مرتبطة...";
+                        select.appendChild(optDefault);
+                        casesList
+                            .filter((c) => String(c.id) !== String(editingId))
+                            .forEach((c) => {
+                                const opt = document.createElement("option");
+                                opt.value = String(c.id);
+                                opt.textContent = `${c.number ? c.number + " - " : ""}${c.title || "قضية"}`;
+                                if (String(c.id) === String(val)) opt.selected = true;
+                                select.appendChild(opt);
+                            });
+                        select.addEventListener("change", (e) => {
+                            const selectedId = e.target.value;
+                            formValues[field.key] = selectedId;
+                            const parentCase = casesList.find((c) => String(c.id) === String(selectedId));
+                            if (parentCase) {
+                                if (!formValues.client && parentCase.client) {
+                                    formValues.client = parentCase.client;
+                                }
+                                if (!formValues.lawyer && parentCase.lawyer) {
+                                    formValues.lawyer = parentCase.lawyer;
+                                }
+                                if (!formValues.defendant && parentCase.defendant) {
+                                    formValues.defendant = parentCase.defendant;
+                                }
+                                renderAll();
+                            }
+                        });
+                        formPanel.appendChild(select);
+                    } else if (field.key === "caseTitle" && field.type === "select") {
+                         const select = document.createElement("select");
+                        select.className = "form-input";
+                        const optDefault = document.createElement("option");
+                        optDefault.value = "";
+                        optDefault.textContent = field.label + "...";
+                        select.appendChild(optDefault);
+                        casesList.forEach((c) => {
+                            const labelText = `${c.number ? c.number + " - " : ""}${c.title || "قضية"}`;
+                            const opt = document.createElement("option");
+                            opt.value = labelText;
+                            opt.textContent = labelText;
+                            if (labelText === val) opt.selected = true;
+                            select.appendChild(opt);
+                        });
+                        select.addEventListener("change", (e) => {
+                            formValues[field.key] = e.target.value;
+                        });
+                        formPanel.appendChild(select);
+                    } else if (field.type === "select" && Array.isArray(field.options)) {
+                        const select = document.createElement("select");
+                        select.className = "form-input";
+                        field.options.forEach((o) => {
+                            const opt = document.createElement("option");
+                            opt.value = o;
+                            opt.textContent = o;
+                            if (o === val) opt.selected = true;
+                            select.appendChild(opt);
+                        });
+                        select.addEventListener("change", (e) => {
+                            formValues[field.key] = e.target.value;
+                        });
+                        formPanel.appendChild(select);
+                    } else {
+                        const input = document.createElement("input");
+                        input.type = field.type || "text";
+                        input.className = "form-input";
+                        input.placeholder = field.label;
+                        input.title = field.label;
+                        input.value = val;
+                        if (sec.id === "cases" && field.key === "lawyer" && lawyersList.length > 0) {
+                            input.setAttribute("list", "lawyersSuggestions");
+                            let dl = document.getElementById("lawyersSuggestions");
+                            if (!dl) {
+                                dl = document.createElement("datalist");
+                                dl.id = "lawyersSuggestions";
+                                document.body.appendChild(dl);
+                            }
+                            dl.innerHTML = lawyersList.map((l) => '<option value="${escapeAttr(l.name)}"></option>').join("");
                         }
-                    });
-                    formPanel.appendChild(select);
-                } else if (field.key === "caseTitle" && field.type === "select") {
-                    const select = document.createElement("select");
-                    select.className = "form-input";
-                    const optDefault = document.createElement("option");
-                    optDefault.value = "";
-                    optDefault.textContent = field.label + "...";
-                    select.appendChild(optDefault);
-                    casesList.forEach((c) => {
-                        const labelText = `${c.number ? c.number + " - " : ""}${c.title || "قضية"}`;
-                        const opt = document.createElement("option");
-                        opt.value = labelText;
-                        opt.textContent = labelText;
-                        if (labelText === val) opt.selected = true;
-                        select.appendChild(opt);
- });
-                    select.addEventListener("change", (e) => {
-                        formValues[field.key] = e.target.value;
-                    });
-                    formPanel.appendChild(select);
-                } else if (field.type === "select" && Array.isArray(field.options)) {
-                    const select = document.createElement("select");
-                    select.className = "form-input";
-                    field.options.forEach((o) => {
-                        const opt = document.createElement("option");
-                        opt.value = o;
-                        opt.textContent = o;
-                        if (o === val) opt.selected = true;
-                        select.appendChild(opt);
-                    });
-                    select.addEventListener("change", (e) => {
-                        formValues[field.key] = e.target.value;
-                    });
-                    formPanel.appendChild(select);
-                } else {
-                    const input = document.createElement("input");
-                    input.type = field.type || "text";
-                    input.className = "form-input";
-                    input.placeholder = field.label;
-                    input.title = field.label;
-                    input.value = val;
-                    if (sec.id === "cases" && field.key === "lawyer" && lawyersList.length > 0) {
-                        input.setAttribute("list", "lawyersSuggestions");
-                        let dl = document.getElementById("lawyersSuggestions");
-                        if (!dl) {
-                            dl = document.createElement("datalist");
-                            dl.id = "lawyersSuggestions";
-                            document.body.appendChild(dl);
-                        }
-                        dl.innerHTML = lawyersList.map((l) => `<option value="${escapeAttr(l.name)}"></option>`).join("");
+                        input.addEventListener("input", (e) => {
+                            formValues[field.key] = e.target.value;
+                        });
+                        formPanel.appendChild(input);
                     }
-                    input.addEventListener("input", (e) => {
-                        formValues[field.key] = e.target.value;
-                    });
-                    formPanel.appendChild(input);
-                }
-            });
+                });
 
-            const btnsWrap = document.createElement("div");
-            btnsWrap.className = "form-btns";
+                const btnsWrap = document.createElement("div");
+                btnsWrap.className = "form-btns";
 
-            const saveBtn = document.createElement("button");
-            saveBtn.type = "button";
-            saveBtn.className = "btn-save";
-            saveBtn.textContent = editingId ? "تحديث" : (sec.addButtonText || "حفظ");
-            saveBtn.addEventListener("click", handleSaveRecord);
+                const saveBtn = document.createElement("button");
+                saveBtn.type = "button";
+                saveBtn.className = "btn-save";
+                saveBtn.textContent = editingId ? "تحديث" : (sec.addButtonText || "حفظ");
+                saveBtn.addEventListener("click", handleSaveRecord);
 
-            const resetBtn = document.createElement("button");
-            resetBtn.type = "button";
-            resetBtn.className = "btn-reset";
-            resetBtn.textContent = "مسح";
-            resetBtn.addEventListener("click", () => {
-                editingId = null;
-                formValues = createInitialFormState(sec);
-                renderAll();
-            });
-
-            btnsWrap.appendChild(saveBtn);
-            btnsWrap.appendChild(resetBtn);
-            formPanel.appendChild(btnsWrap);
+                const resetBtn = document.createElement("button");
+                resetBtn.type = "button";
+                resetBtn.className = "btn-reset";
+                resetBtn.textContent = "مسح";
+                resetBtn.addEventListener("click", () => {
+                    editingId = null;
+                    formValues = createInitialFormState(sec);
+                    renderAll();
+                });
+                   btnsWrap.appendChild(saveBtn);
+                btnsWrap.appendChild(resetBtn);
+                formPanel.appendChild(btnsWrap);
+            }
 
             const thead = document.getElementById("tableHead");
-            thead.innerHTML = "";
-            const headTr = document.createElement("tr");
-            sec.columns.forEach((col) => {
-                const th = document.createElement("th");
-                th.textContent = col.label;
-                headTr.appendChild(th);
-            });
-            const actTh = document.createElement("th");
-            actTh.textContent = "إجراءات";
-            headTr.appendChild(actTh);
-            thead.appendChild(headTr);
+            if (thead) {
+                thead.innerHTML = "";
+                const headTr = document.createElement("tr");
+                sec.columns.forEach((col) => {
+                    const th = document.createElement("th");
+                    th.textContent = col.label;
+                    headTr.appendChild(th);
+                });
+                const actTh = document.createElement("th");
+                actTh.textContent = "إجراءات";
+                headTr.appendChild(actTh);
+                thead.appendChild(headTr);
+            }
 
             const tbody = document.getElementById("tableBody");
-            tbody.innerHTML = "";
-            if (filtered.length === 0) {
-                const emptyTr = document.createElement("tr");
- const emptyTd = document.createElement("td");
-                emptyTd.colSpan = sec.columns.length + 1;
-                emptyTd.className = "empty-cell";
-                emptyTd.textContent = sec.emptyText || "لا توجد سجلات.";
-                emptyTr.appendChild(emptyTd);
-                tbody.appendChild(emptyTr);
-            } else {
-                filtered.forEach((item, idx) => {
-                    const tr = document.createElement("tr");
-                    sec.columns.forEach((col) => {
-                        const td = document.createElement("td");
-                        let cellVal = "-";
-                        if (col.key === "__index") {
-                            cellVal = String(idx + 1);
-                        } else if (col.key === "__linkedCase") {
-                            cellVal = getCaseLabelById(item.relatedCaseId);
-                        } else {
-                            cellVal = String(item[col.key] || "-");
-                        }
-
-                        if (col.badge) {
-                            const span = document.createElement("span");
-                            span.className = "status-tag";
-                            if (cellVal === "مؤجلة" || cellVal === "غير مدفوعة") {
-                                span.classList.add(cellVal === "غير مدفوعة" ? "danger" : "warn");
+            if (tbody) {
+                tbody.innerHTML = "";
+                if (filtered.length === 0) {
+                    const emptyTr = document.createElement("tr");
+                    const emptyTd = document.createElement("td");
+                    emptyTd.colSpan = sec.columns.length + 1;
+                    emptyTd.className = "empty-cell";
+                    emptyTd.textContent = sec.emptyText || "لا توجد سجلات.";
+                    emptyTr.appendChild(emptyTd);
+                    tbody.appendChild(emptyTr);
+                } else {
+                    filtered.forEach((item, idx) => {
+                        const tr = document.createElement("tr");
+                        sec.columns.forEach((col) => {
+                            const td = document.createElement("td");
+                            let cellVal = "-";
+                            if (col.key === "__index") {
+                                cellVal = String(idx + 1);
+                            } else if (col.key === "__linkedCase") {
+                                cellVal = getCaseLabelById(item.relatedCaseId);
+                            } else {
+                                cellVal = String(item[col.key] || "-");
                             }
-                            span.textContent = cellVal;
-                            td.appendChild(span);
-                        } else if (col.relation && cellVal !== "-") {
-                            const span = document.createElement("span");
-                            span.className = "relation-tag";
-                            span.textContent = cellVal;
-                            td.appendChild(span);
-                        } else if (col.bold) {
-                            const strong = document.createElement("strong");
-                            strong.textContent = cellVal;
-                            td.appendChild(strong);
-                        } else {
-                            td.textContent = cellVal;
-                        }
-                        tr.appendChild(td);
-                    });
 
-                    const actTd = document.createElement("td");
-                    const group = document.createElement("div");
-                    group.className = "action-group";
-
-                    if (sec.isInvoice) {
-                        const qrBtn = document.createElement("button");
-                        qrBtn.type = "button";
-                        qrBtn.className = "btn-act btn-qr";
-                        qrBtn.textContent = "QR";
-                        qrBtn.addEventListener("click", () => openQrModal(item));
-                        group.appendChild(qrBtn);
-                    }
-
-                    const editBtn = document.createElement("button");
-                    editBtn.type = "button";
-                    editBtn.className = "btn-act btn-edit";
-                    editBtn.textContent = "تعديل";
-                    editBtn.addEventListener("click", () => {
-                        editingId = item.id;
-                        const next = {};
-                        sec.fields.forEach((f) => { next[f.key] = String(item[f.key] ?? ""); });
-                        formValues = next;
-                        renderAll();
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                    });
-                    group.appendChild(editBtn);
-
-                    if (canDeleteRecord()) {
-                        const delBtn = document.createElement("button");
-                        delBtn.type = "button";
-                        delBtn.className = "btn-act btn-del";
-                        delBtn.textContent = "حذف";
- delBtn.addEventListener("click", () => {
-                            deleteConfirm = { type: "single", id: item.id };
-                            document.getElementById("deleteModal").classList.remove("hidden");
+                            if (col.badge) {
+                                const span = document.createElement("span");
+                                span.className = "status-tag";
+                                if (cellVal === "مؤجلة" || cellVal === "غير مدفوعة") {
+                                    span.classList.add(cellVal === "غير مدفوعة" ? "danger" : "warn");
+                                }
+                                span.textContent = cellVal;
+                                td.appendChild(span);
+                            } else if (col.relation && cellVal !== "-") {
+                                const span = document.createElement("span");
+                                span.className = "relation-tag";
+                                span.textContent = cellVal;
+                                td.appendChild(span);
+                            } else if (col.bold) {
+                                const strong = document.createElement("strong");
+                                strong.textContent = cellVal;
+                                td.appendChild(strong);
+                            } else {
+                                td.textContent = cellVal;
+                            }
+                            tr.appendChild(td);
                         });
-                        group.appendChild(delBtn);
-                    }
 
-                    actTd.appendChild(group);
-                    tr.appendChild(actTd);
-                    tbody.appendChild(tr);
-                });
+                        const actTd = document.createElement("td");
+                        const group = document.createElement("div");
+                        group.className = "action-group";
+
+                        if (sec.isInvoice) {
+                            const qrBtn = document.createElement("button");
+                            qrBtn.type = "button";
+                            qrBtn.className = "btn-act btn-qr";
+                            qrBtn.textContent = "QR";
+                            qrBtn.addEventListener("click", () => openQrModal(item));
+                            group.appendChild(qrBtn);
+                        }
+                      const editBtn = document.createElement("button");
+                        editBtn.type = "button";
+                        editBtn.className = "btn-act btn-edit";
+                        editBtn.textContent = "تعديل";
+                        editBtn.addEventListener("click", () => {
+                            editingId = item.id;
+                            const next = {};
+                            sec.fields.forEach((f) => { next[f.key] = String(item[f.key] ?? ""); });
+                            formValues = next;
+                            renderAll();
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                        });
+                        group.appendChild(editBtn);
+
+                        if (canDeleteRecord()) {
+                            const delBtn = document.createElement("button");
+                            delBtn.type = "button";
+                            delBtn.className = "btn-act btn-del";
+                            delBtn.textContent = "حذف";
+                            delBtn.addEventListener("click", () => {
+                                deleteConfirm = { type: "single", id: item.id };
+                                document.getElementById("deleteModal")?.classList.remove("hidden");
+                            });
+                            group.appendChild(delBtn);
+                        }
+
+                        actTd.appendChild(group);
+                        tr.appendChild(actTd);
+                        tbody.appendChild(tr);
+                    });
+                }
             }
 
             renderConsultations();
         }
 
-        async function handleSaveRecord() {
+        function handleSaveRecord() {
             const sec = getCurrentSection();
             for (const field of sec.fields) {
                 if (field.required && !(formValues[field.key] || "").trim()) {
@@ -2012,15 +2031,14 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                 ? list.map((item) => (String(item.id) === String(editingId) ? newItem : item))
                 : [...list, newItem];
 
-            await saveRecordToCloud(sec.storageKey, newItem);
+            saveRecordToCloud(sec.storageKey, newItem);
             editingId = null;
             formValues = createInitialFormState(sec);
             renderAll();
         }
 
         function openMemoDraftModal(consult) {
-            const draft =
-`مذكرة استشارة قانونية أولية
+            const draft = `مذكرة استشارة قانونية أولية
 التصنيف: ${consult.category}
 الوقائع الملخصة: ${consult.text}
 المرجع والأنظمة ذات الصلة: ${consult.articles}
@@ -2029,17 +2047,17 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
 
             document.getElementById("memoModalTitle").textContent = `مسودة مذكرة - ${consult.category}`;
             document.getElementById("memoModalBody").textContent = draft;
-            document.getElementById("memoModal").classList.remove("hidden");
+            document.getElementById("memoModal")?.classList.remove("hidden");
         }
 
         function renderConsultations() {
             const container = document.getElementById("consultationsList");
+            if (!container) return;
             container.innerHTML = "";
             consultations.forEach((c) => {
                 const row = document.createElement("div");
                 row.className = "consult-item";
-
-                const info = document.createElement("div");
+                 const info = document.createElement("div");
                 const titleEl = document.createElement("strong");
                 titleEl.style.cssText = "color: #78350f; display: block; margin-bottom: 4px;";
                 titleEl.textContent = "نتيجة التحليل: " + c.category;
@@ -2063,7 +2081,7 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                 convertBtn.type = "button";
                 convertBtn.className = "btn-convert";
                 convertBtn.textContent = "تحويل إلى قضية";
- convertBtn.addEventListener("click", async () => {
+                convertBtn.addEventListener("click", () => {
                     const casesList = getCasesList();
                     const newCase = {
                         id: Date.now(),
@@ -2077,10 +2095,10 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                         status: "جارية"
                     };
                     recordsBySection["legal_nx_cases"] = [newCase, ...casesList];
-                    await saveRecordToCloud("legal_nx_cases", newCase);
+                    saveRecordToCloud("legal_nx_cases", newCase);
 
                     consultations = consultations.filter((item) => String(item.id) !== String(c.id));
-                    await deleteConsultFromCloud(c.id);
+                    deleteConsultFromCloud(c.id);
 
                     activeTab = "cases";
                     editingId = null;
@@ -2105,6 +2123,7 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
 
         function drawLocalCodeCanvas(canvas, text) {
             const ctx = canvas.getContext("2d");
+            if (!ctx) return;
             const size = canvas.width;
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, size, size);
@@ -2133,8 +2152,7 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                     }
                 }
             }
-
-            drawFinder(0, 0);
+             drawFinder(0, 0);
             drawFinder(0, cells - 7);
             drawFinder(cells - 7, 0);
 
@@ -2153,16 +2171,17 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                 }
             }
         }
- function openQrModal(item) {
+
+        function openQrModal(item) {
             const summary = Object.entries(item)
-                .filter(([k]) => !["id", "updatedBy"].includes(k))
-                .map(([k, v]) => `${k}: ${v}`)
+                .filter(([k]) => k !== "id" && k !== "updatedBy")
+                .map(([k, v]) => `${k}: ${v ?? ""}`)
                 .join(" | ");
             document.getElementById("qrModalTitle").textContent = "فاتورة: " + (item.number || "");
             document.getElementById("qrModalSummary").textContent = summary;
             const canvas = document.getElementById("qrModalCanvas");
-            drawLocalCodeCanvas(canvas, summary || "INVOICE");
-            document.getElementById("qrModal").classList.remove("hidden");
+            if (canvas) drawLocalCodeCanvas(canvas, summary || "INVOICE");
+            document.getElementById("qrModal")?.classList.remove("hidden");
         }
 
         document.querySelectorAll(".btn-quick-role").forEach((btn) => {
@@ -2171,11 +2190,11 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                 document.getElementById("roleSelect").value = role;
                 document.getElementById("usernameInput").value = user;
                 document.getElementById("passwordInput").value = pass;
-                document.getElementById("loginError").classList.add("hidden");
+                document.getElementById("loginError")?.classList.add("hidden");
             });
         });
 
-        document.getElementById("roleSelect").addEventListener("change", (e) => {
+        document.getElementById("roleSelect")?.addEventListener("change", (e) => {
             const role = e.target.value;
             const userEl = document.getElementById("usernameInput");
             const passEl = document.getElementById("passwordInput");
@@ -2191,60 +2210,48 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             }
         });
 
-       document.getElementById("loginForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const u = document.getElementById("usernameInput").value.trim();
-    const p = document.getElementById("passwordInput").value;
-    const role = document.getElementById("roleSelect").value;
+       function handleLoginSubmit(e) {
+    if (e) e.preventDefault();
+    const u = (document.getElementById("usernameInput")?.value || "").trim();
+    const p = document.getElementById("passwordInput")?.value || "";
+    const role = document.getElementById("roleSelect")?.value || "مدير";
     const matchedAcc = ACCOUNTS[u];
-    
     if (matchedAcc && matchedAcc.pass === p && matchedAcc.defaultRole === role) {
         currentActor = { role, userName: u };
-        document.getElementById("loginError").classList.add("hidden");
-        document.getElementById("loginView").classList.add("hidden");
-        document.getElementById("appView").classList.remove("hidden");
-        
-        // 1. عرض الواجهة فوراً من الذاكرة المحلية (بدون انتظار)
-        const loadedSecs = safeReadJSON(SECTIONS_STORAGE_KEY, cloneSections(DEFAULT_SECTIONS));
-        sections = Array.isArray(loadedSecs) && loadedSecs.length > 0 ? loadedSecs : cloneSections(DEFAULT_SECTIONS);
-        recordsBySection = {};
-        for (const sec of sections) {
-            recordsBySection[sec.storageKey] = safeReadJSON(sec.storageKey, []);
-        }
-        consultations = safeReadJSON(CONSULTS_STORAGE_KEY, []);
-        formValues = createInitialFormState(getCurrentSection());
-        renderAll(); 
-        
-        // 2. جلب البيانات من السحابة في الخلفية (بدون تجميد الشاشة)
-        initState().then(() => {
-            renderAll(); // تحديث الشاشة بعد وصول بيانات السحابة
-        }).catch(err => {
-            console.warn("Cloud sync failed, running offline.");
-        });
-        
+        document.getElementById("loginError")?.classList.add("hidden");
+        document.getElementById("loginView")?.classList.add("hidden");
+        document.getElementById("appView")?.classList.remove("hidden");
+        loadLocalStateFast();
+        renderAll();
+        syncFromCloudBackground();
     } else {
-        document.getElementById("loginError").classList.remove("hidden");
+        document.getElementById("loginError")?.classList.remove("hidden");
     }
-});
+}
 
-        document.getElementById("logoutBtn").addEventListener("click", () => {
-            document.getElementById("appView").classList.add("hidden");
-            document.getElementById("loginView").classList.remove("hidden");
+document.getElementById("loginForm")?.addEventListener("submit", handleLoginSubmit);
+document.querySelector("#loginForm .btn-gold")?.addEventListener("click", handleLoginSubmit);
+
+        document.getElementById("logoutBtn")?.addEventListener("click", () => {
+            document.getElementById("appView")?.classList.add("hidden");
+            document.getElementById("loginView")?.classList.remove("hidden");
         });
-
-        document.getElementById("searchInput").addEventListener("input", (e) => {
+            document.getElementById("searchInput")?.addEventListener("input", (e) => {
             searchQuery = e.target.value;
             renderAll();
         });
 
-        document.getElementById("analyzeConsultBtn").addEventListener("click", () => {
-            const text = document.getElementById("consultTextarea").value.trim();
+        document.getElementById("analyzeConsultBtn")?.addEventListener("click", () => {
+            const textArea = document.getElementById("consultTextarea");
+            const text = (textArea?.value || "").trim();
             if (!text) return;
             const btn = document.getElementById("analyzeConsultBtn");
-            btn.disabled = true;
-            btn.textContent = "جاري التحليل...";
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = "جاري التحليل...";
+            }
 
-            setTimeout(async () => {
+            setTimeout(() => {
                 let category = "استشارة قانونية عامة";
                 let articles = "بحسب الوقائع والمستندات";
                 let docs = "صورة الهوية وأي أوراق";
@@ -2272,15 +2279,17 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
 
                 const consultObj = { id: Date.now(), text, category, articles, docs };
                 consultations = [consultObj, ...consultations];
-                await saveConsultToCloud(consultObj);
-                document.getElementById("consultTextarea").value = "";
-                btn.disabled = false;
-                btn.textContent = "تحليل وحفظ الاستشارة";
+                saveConsultToCloud(consultObj);
+                if (textArea) textArea.value = "";
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = "تحليل وحفظ الاستشارة";
+                }
                 renderConsultations();
-            }, 400);
+            }, 250);
         });
 
-        document.getElementById("addSectionBtn").addEventListener("click", async () => {
+        document.getElementById("addSectionBtn")?.addEventListener("click", () => {
             if (!canManageSections()) return;
             const title = (window.prompt("أدخلي اسم القسم الجديد:") || "").trim();
             if (!title) return;
@@ -2293,46 +2302,46 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             sections.push(newSec);
             recordsBySection[newSec.storageKey] = [];
             persistRecordsLocal(newSec.storageKey);
-            await saveSectionsToCloud();
+            saveSectionsToCloud();
             activeTab = id;
             editingId = null;
             formValues = createInitialFormState(newSec);
             renderAll();
         });
 
-        document.getElementById("renameSectionBtn").addEventListener("click", async () => {
+        document.getElementById("renameSectionBtn")?.addEventListener("click", () => {
             if (!canManageSections()) return;
             const sec = getCurrentSection();
             const nextName = (window.prompt("أدخلي الاسم الجديد للقسم:", sec.title) || "").trim();
             if (!nextName) return;
             sec.title = nextName;
-            await saveSectionsToCloud();
+            saveSectionsToCloud();
             renderAll();
         });
-
-        document.getElementById("clearRecordsBtn").addEventListener("click", () => {
+             document.getElementById("clearRecordsBtn")?.addEventListener("click", () => {
             if (!canDeleteRecord()) return;
             deleteConfirm = { type: "clear", id: null };
-            document.getElementById("deleteModal").classList.remove("hidden");
+            document.getElementById("deleteModal")?.classList.remove("hidden");
         });
 
-        document.getElementById("deleteSectionBtn").addEventListener("click", () => {
+        document.getElementById("deleteSectionBtn")?.addEventListener("click", () => {
             if (!canManageSections()) return;
             const sec = getCurrentSection();
             deleteConfirm = { type: "section", id: sec.id };
-            document.getElementById("deleteModal").classList.remove("hidden");
+            document.getElementById("deleteModal")?.classList.remove("hidden");
         });
 
-        document.getElementById("cancelDeleteBtn").addEventListener("click", () => {
+        document.getElementById("cancelDeleteBtn")?.addEventListener("click", () => {
             deleteConfirm = { type: null, id: null };
-            document.getElementById("deleteModal").classList.add("hidden");
+            document.getElementById("deleteModal")?.classList.add("hidden");
         });
- document.getElementById("confirmDeleteBtn").addEventListener("click", async () => {
+
+        document.getElementById("confirmDeleteBtn")?.addEventListener("click", () => {
             const sec = getCurrentSection();
             if (deleteConfirm.type === "single") {
                 recordsBySection[sec.storageKey] = (recordsBySection[sec.storageKey] || []).filter((i) => String(i.id) !== String(deleteConfirm.id));
                 persistRecordsLocal(sec.storageKey);
-                await deleteRecordFromCloud(sec.storageKey, deleteConfirm.id);
+                deleteRecordFromCloud(sec.storageKey, deleteConfirm.id);
                 if (String(editingId) === String(deleteConfirm.id)) {
                     editingId = null;
                     formValues = createInitialFormState(sec);
@@ -2340,45 +2349,45 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             } else if (deleteConfirm.type === "clear") {
                 recordsBySection[sec.storageKey] = [];
                 persistRecordsLocal(sec.storageKey);
-                await clearCollectionInCloud(sec.storageKey);
+                clearCollectionInCloud(sec.storageKey);
                 editingId = null;
                 formValues = createInitialFormState(sec);
             } else if (deleteConfirm.type === "section") {
                 try { localStorage.removeItem(sec.storageKey); } catch {}
-                await clearCollectionInCloud(sec.storageKey);
+                clearCollectionInCloud(sec.storageKey);
                 delete recordsBySection[sec.storageKey];
                 sections = sections.filter((s) => s.id !== sec.id);
-                await saveSectionsToCloud();
+                saveSectionsToCloud();
                 activeTab = sections[0].id;
                 editingId = null;
                 formValues = createInitialFormState(sections[0]);
             }
             deleteConfirm = { type: null, id: null };
-            document.getElementById("deleteModal").classList.add("hidden");
+            document.getElementById("deleteModal")?.classList.add("hidden");
             renderAll();
         });
 
-        document.getElementById("printQrBtn").addEventListener("click", () => {
+        document.getElementById("printQrBtn")?.addEventListener("click", () => {
             window.print();
         });
 
-        document.getElementById("closeQrBtn").addEventListener("click", () => {
-            document.getElementById("qrModal").classList.add("hidden");
+        document.getElementById("closeQrBtn")?.addEventListener("click", () => {
+            document.getElementById("qrModal")?.classList.add("hidden");
         });
 
-        document.getElementById("copyMemoBtn").addEventListener("click", () => {
-            const txt = document.getElementById("memoModalBody").textContent || "";
+        document.getElementById("copyMemoBtn")?.addEventListener("click", () => {
+            const txt = document.getElementById("memoModalBody")?.textContent || "";
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(txt).catch(() => {});
             }
             alert("تم نسخ مسودة المذكرة.");
         });
 
-        document.getElementById("closeMemoBtn").addEventListener("click", () => {
-            document.getElementById("memoModal").classList.add("hidden");
+        document.getElementById("closeMemoBtn")?.addEventListener("click", () => {
+            document.getElementById("memoModal")?.classList.add("hidden");
         });
 
-        document.getElementById("exportBtn").addEventListener("click", () => {
+        document.getElementById("exportBtn")?.addEventListener("click", () => {
             const payload = {
                 sections,
                 recordsBySection,
@@ -2393,28 +2402,27 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             URL.revokeObjectURL(url);
         });
 
-        document.getElementById("importBtn").addEventListener("click", () => {
-            document.getElementById("importFileInput").click();
+        document.getElementById("importBtn")?.addEventListener("click", () => {
+            document.getElementById("importFileInput")?.click();
         });
-
-        document.getElementById("importFileInput").addEventListener("change", async (e) => {
+            document.getElementById("importFileInput")?.addEventListener("change", (e) => {
             const file = e.target.files?.[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = async () => {
+            reader.onload = () => {
                 try {
                     const parsed = JSON.parse(String(reader.result || "{}"));
                     if (Array.isArray(parsed.sections) && parsed.sections.length > 0) {
                         sections = parsed.sections;
-                        await saveSectionsToCloud();
+                        saveSectionsToCloud();
                     }
- if (parsed.recordsBySection && typeof parsed.recordsBySection === "object") {
+                    if (parsed.recordsBySection && typeof parsed.recordsBySection === "object") {
                         for (const [k, list] of Object.entries(parsed.recordsBySection)) {
                             if (Array.isArray(list)) {
                                 recordsBySection[k] = list;
                                 persistRecordsLocal(k);
                                 for (const item of list) {
-                                    await saveRecordToCloud(k, item);
+                                    saveRecordToCloud(k, item);
                                 }
                             }
                         }
@@ -2423,7 +2431,7 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
                         consultations = parsed.consultations;
                         persistConsultationsLocal();
                         for (const c of consultations) {
-                            await saveConsultToCloud(c);
+                            saveConsultToCloud(c);
                         }
                     }
                     renderAll();
@@ -2436,7 +2444,10 @@ card.className = "alert-card" + (al.urgent ? " urgent" : "");
             e.target.value = "";
         });
 
-        window.addEventListener("online", setBannerState);
+        window.addEventListener("online", () => {
+            setBannerState();
+            syncFromCloudBackground();
+        });
         window.addEventListener("offline", setBannerState);
         setBannerState();
     </script>
